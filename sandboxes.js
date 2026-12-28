@@ -1916,7 +1916,7 @@
         normal: { pairs: 8, cols: 4 },
         pro: { pairs: 10, cols: 5 }
       };
-      window.__rksMemBest = window.__rksMemBest || {};
+      state.memBest = state.memBest && typeof state.memBest === 'object' ? state.memBest : {};
       let diff = 'normal';
       let deck = [];
       let flipped = [];
@@ -1933,7 +1933,7 @@
       });
 
       const updateBest = () => {
-        const b = window.__rksMemBest[diff];
+        const b = state.memBest[diff];
         bestEl.textContent = b ? `${b} moves` : '—';
       };
 
@@ -2010,10 +2010,11 @@
             playSfx(state, 680, 0.1, 'sine', 0.07);
             if (matched === DIFF[diff].pairs) {
               if (timer) { clearInterval(timer); timer = null; }
-              const prev = window.__rksMemBest[diff];
+              const prev = state.memBest[diff];
               if (!prev || moves < prev) {
-                window.__rksMemBest[diff] = moves;
+                state.memBest[diff] = moves;
                 updateBest();
+                saveState();
               }
               statusEl.textContent = `Cleared ${diff} in ${moves} moves (${secs}s)!`;
               logActivity(item, `Cleared Cosmic Memory (${diff}, ${moves} moves)`);
@@ -2077,7 +2078,7 @@
         }
       };
 
-      window.__rksTyperBest = window.__rksTyperBest || {};
+      state.typerBest = state.typerBest && typeof state.typerBest === 'object' ? state.typerBest : {};
       let diff = 'easy';
       let currentTarget = '';
       let timer = null;
@@ -2091,7 +2092,7 @@
       onCleanup(() => { if (timer) clearInterval(timer); });
 
       const updateBest = () => {
-        const b = window.__rksTyperBest[diff];
+        const b = state.typerBest[diff];
         bestEl.textContent = b ? `${b} WPM` : '—';
       };
 
@@ -2135,10 +2136,11 @@
         if (timer) { clearInterval(timer); timer = null; }
         inputEl.disabled = true;
         const finalWpm = updateMetrics();
-        const prev = window.__rksTyperBest[diff];
+        const prev = state.typerBest[diff];
         if (!prev || finalWpm > prev) {
-          window.__rksTyperBest[diff] = finalWpm;
+          state.typerBest[diff] = finalWpm;
           updateBest();
+          saveState();
         }
         startBtn.textContent = 'Play Again';
         statusEl.textContent = `Time's up! ${finalWpm} WPM · ${accEl.textContent} accuracy · Combo ${combo}`;

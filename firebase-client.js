@@ -190,6 +190,16 @@ async function saveUserState(stateSnapshot) {
     highScore: Number.isFinite(stateSnapshot.highScore) ? Math.max(0, Math.min(1000000, Math.trunc(stateSnapshot.highScore))) : 0,
     orbitBest: Number.isFinite(stateSnapshot.orbitBest) ? Math.max(0, Math.min(1000000, Math.trunc(stateSnapshot.orbitBest))) : 0,
     rxBest: Number.isFinite(stateSnapshot.rxBest) ? Math.max(0, Math.min(600000, Math.trunc(stateSnapshot.rxBest))) : 0,
+    memBest: ['easy', 'normal', 'pro'].reduce((acc, k) => {
+      const v = stateSnapshot.memBest && stateSnapshot.memBest[k];
+      if (Number.isFinite(v) && v > 0) acc[k] = Math.min(1000, Math.trunc(v));
+      return acc;
+    }, {}),
+    typerBest: ['easy', 'normal', 'pro'].reduce((acc, k) => {
+      const v = stateSnapshot.typerBest && stateSnapshot.typerBest[k];
+      if (Number.isFinite(v) && v > 0) acc[k] = Math.min(500, Math.trunc(v));
+      return acc;
+    }, {}),
     sfxMuted: Boolean(stateSnapshot.sfxMuted),
     noteText: typeof stateSnapshot.noteText === 'string' ? stateSnapshot.noteText.slice(0, 20000) : '',
     codeSnippet: typeof stateSnapshot.codeSnippet === 'string' ? stateSnapshot.codeSnippet.slice(0, 20000) : '',

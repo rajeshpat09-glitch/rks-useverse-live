@@ -11,6 +11,8 @@ rules_version = '2';
 //     highScore: int (optional, 0..1000000)
 //     orbitBest: int (optional, 0..1000000)
 //     rxBest: int (optional, 0..600000)
+//     memBest: map (optional, keys: easy|normal|pro, ints 0..1000)
+//     typerBest: map (optional, keys: easy|normal|pro, ints 0..500)
 //     sfxMuted: bool (optional)
 //     noteText: string (optional, size <= 20000)
 //     codeSnippet: string (optional, size <= 20000)
@@ -93,6 +95,14 @@ service cloud.firestore {
         && chroma.angle <= 360;
     }
 
+    function isValidScoreMap(m, maxVal) {
+      return m is map
+        && m.keys().hasOnly(['easy', 'normal', 'pro'])
+        && m.get('easy', 0) is int && m.get('easy', 0) >= 0 && m.get('easy', 0) <= maxVal
+        && m.get('normal', 0) is int && m.get('normal', 0) >= 0 && m.get('normal', 0) <= maxVal
+        && m.get('pro', 0) is int && m.get('pro', 0) >= 0 && m.get('pro', 0) <= maxVal;
+    }
+
     function isValidIdList(listVal, maxLen) {
       return listVal is list
         && listVal.size() <= maxLen
@@ -103,8 +113,8 @@ service cloud.firestore {
       return data.keys().hasAll(['ownerId', 'updatedAt'])
         && data.keys().hasOnly([
           'ownerId', 'theme', 'favorites', 'installed', 'recent',
-          'launches', 'highScore', 'orbitBest', 'rxBest', 'sfxMuted',
-          'noteText', 'codeSnippet', 'chroma', 'bookmarks', 'vault',
+          'launches', 'highScore', 'orbitBest', 'rxBest', 'memBest', 'typerBest',
+          'sfxMuted', 'noteText', 'codeSnippet', 'chroma', 'bookmarks', 'vault',
           'driveFiles', 'updatedAt'
         ])
         && data.ownerId is string
@@ -128,6 +138,8 @@ service cloud.firestore {
         && data.get('rxBest', 0) is int
         && data.get('rxBest', 0) >= 0
         && data.get('rxBest', 0) <= 600000
+        && isValidScoreMap(data.get('memBest', {}), 1000)
+        && isValidScoreMap(data.get('typerBest', {}), 500)
         && data.get('sfxMuted', false) is bool
         && data.get('noteText', '') is string
         && data.get('noteText', '').size() <= 20000

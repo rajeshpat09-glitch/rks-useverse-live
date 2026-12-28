@@ -14,6 +14,8 @@
         "highScore": { "type": "integer", "description": "Star Catcher high score", "minimum": 0, "maximum": 1000000 },
         "orbitBest": { "type": "integer", "description": "Orbit Runner high score", "minimum": 0, "maximum": 1000000 },
         "rxBest": { "type": "integer", "description": "Best reaction time in ms", "minimum": 0, "maximum": 600000 },
+        "memBest": { "type": "object", "description": "Cosmic Memory fewest moves per difficulty (easy, normal, pro: integer 0..1000)" },
+        "typerBest": { "type": "object", "description": "Star Typer best WPM per difficulty (easy, normal, pro: integer 0..500)" },
         "sfxMuted": { "type": "boolean", "description": "Arcade SFX mute state" },
         "noteText": { "type": "string", "description": "Markdown scratchpad text", "maxLength": 20000 },
         "codeSnippet": { "type": "string", "description": "CodeSpark editor snippet", "maxLength": 20000 },

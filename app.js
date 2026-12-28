@@ -380,6 +380,8 @@
     highScore: 0,
     orbitBest: 0,
     rxBest: 0,
+    memBest: {},
+    typerBest: {},
     sfxMuted: false,
     user: null,
     customItems: [],
@@ -1373,6 +1375,8 @@
         state.highScore = Number.isFinite(docData.highScore) ? docData.highScore : 0;
         state.orbitBest = Number.isFinite(docData.orbitBest) ? docData.orbitBest : 0;
         state.rxBest = Number.isFinite(docData.rxBest) ? docData.rxBest : 0;
+        if (docData.memBest && typeof docData.memBest === 'object') state.memBest = sanitizeScoreMap(docData.memBest, 1000);
+        if (docData.typerBest && typeof docData.typerBest === 'object') state.typerBest = sanitizeScoreMap(docData.typerBest, 500);
         state.sfxMuted = Boolean(docData.sfxMuted);
         if (typeof docData.noteText === 'string') state.noteText = docData.noteText;
         if (typeof docData.codeSnippet === 'string') state.codeSnippet = docData.codeSnippet;
@@ -1399,6 +1403,13 @@
     return Math.min(max, Math.max(min, n));
   };
 
+  const sanitizeScoreMap = (raw, maxVal) =>
+    ['easy', 'normal', 'pro'].reduce((acc, k) => {
+      const v = raw && typeof raw === 'object' ? Math.trunc(Number(raw[k])) : NaN;
+      if (Number.isFinite(v) && v > 0) acc[k] = Math.min(maxVal, v);
+      return acc;
+    }, {});
+
   const validHex = (val, fallback) =>
     typeof val === 'string' && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(val)
       ? val
@@ -1407,7 +1418,7 @@
   const exportBackup = () => {
     const payload = {
       app: 'RKS UseVerse',
-      version: '4.2',
+      version: '4.4',
       exportedAt: new Date().toISOString(),
       data: {
         theme: state.theme === 'light' ? 'light' : 'dark',
@@ -1418,6 +1429,8 @@
         highScore: clampInt(state.highScore, 0, 1000000, 0),
         orbitBest: clampInt(state.orbitBest, 0, 1000000, 0),
         rxBest: clampInt(state.rxBest, 0, 600000, 0),
+        memBest: sanitizeScoreMap(state.memBest, 1000),
+        typerBest: sanitizeScoreMap(state.typerBest, 500),
         sfxMuted: Boolean(state.sfxMuted),
         noteText: typeof state.noteText === 'string' ? state.noteText.slice(0, 20000) : '',
         codeSnippet: typeof state.codeSnippet === 'string' ? state.codeSnippet.slice(0, 20000) : '',
@@ -1461,6 +1474,8 @@
       if ('highScore' in src) state.highScore = clampInt(src.highScore, 0, 1000000, state.highScore);
       if ('orbitBest' in src) state.orbitBest = clampInt(src.orbitBest, 0, 1000000, state.orbitBest);
       if ('rxBest' in src) state.rxBest = clampInt(src.rxBest, 0, 600000, state.rxBest);
+      if (src.memBest && typeof src.memBest === 'object') state.memBest = sanitizeScoreMap(src.memBest, 1000);
+      if (src.typerBest && typeof src.typerBest === 'object') state.typerBest = sanitizeScoreMap(src.typerBest, 500);
       if ('sfxMuted' in src) state.sfxMuted = Boolean(src.sfxMuted);
       if (typeof src.noteText === 'string') state.noteText = src.noteText.slice(0, 20000);
       if (typeof src.codeSnippet === 'string') state.codeSnippet = src.codeSnippet.slice(0, 20000);
