@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RKS UseVerse — Your ultimate cosmic platform for discovering and launching apps, games, pro tools, and web innovations." />
+  <link rel="canonical" href="https://rks-useverse.cloud.run/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RKS UseVerse" />
+  <meta property="og:title" content="RKS UseVerse — Explore • Launch • Create" />
+  <meta property="og:description" content="Launch 13 interactive mini-apps, arcade games, offline QR &amp; dev utilities, Nova Notes, and CSS labs in one cosmic workspace." />
+  <meta property="og:url" content="https://rks-useverse.cloud.run/" />
+  <meta property="og:image" content="https://rks-useverse.cloud.run/assets/hero-astronaut.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RKS UseVerse — Explore • Launch • Create" />
+  <meta name="twitter:description" content="Launch 13 interactive mini-apps, arcade games, offline QR &amp; dev utilities, Nova Notes, and CSS labs in one cosmic workspace." />
+  <meta name="twitter:image" content="https://rks-useverse.cloud.run/assets/hero-astronaut.jpg" />
+  <title>RKS UseVerse — Explore • Launch • Create</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Favicon (inline SVG matching brand mark) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232ef2ff'/%3E%3Cstop offset='55%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%239333ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23070b1e'/%3E%3Cpath d='M14 14h26c9 0 14 5 14 13 0 7-4 11-10 12l10 11H41L32 40h-7v10H14V14zm11 10v8h12c3.5 0 5.5-1.5 5.5-4s-2-4-5.5-4H25z' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+  <meta name="theme-color" content="#6d28d9" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global SVG Gradients & Icon Definitions -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <linearGradient id="rksLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2ef2ff" />
+        <stop offset="48%" stop-color="#2994ff" />
+        <stop offset="100%" stop-color="#8b5cf6" />
+      </linearGradient>
+      <linearGradient id="rksLogoHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#7ef9ff" />
+        <stop offset="100%" stop-color="#38bdf8" />
+      </linearGradient>
+      <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#34d399" />
+        <stop offset="100%" stop-color="#00d26a" />
+      </linearGradient>
+      <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#60f5ff" />
+        <stop offset="100%" stop-color="#2563eb" />
+      </linearGradient>
+      <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#22d3ee" />
+        <stop offset="100%" stop-color="#3b82f6" />
+      </linearGradient>
+      <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#c084fc" />
+        <stop offset="100%" stop-color="#7c3aed" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" id="brandLink" aria-label="RKS UseVerse Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+            <path d="M10 13C10 10.8 11.8 9 14 9H38C48.5 9 55 15 55 24.5C55 31.8 50.8 37.2 44.2 39.2L54.2 52.8C55.4 54.4 54.2 56.5 52.2 56.5H41.2C40.1 56.5 39 55.9 38.4 55L29.8 41.2H24V53.5C24 55.2 22.7 56.5 21 56.5H13C11.3 56.5 10 55.2 10 53.5V13Z" fill="url(#rksLogoGrad)" />
+            <path d="M10 13C10 10.8 11.8 9 14 9H38C44.5 9 49.5 11.5 52.2 15.8L41.5 21.8C40.3 20.4 38.3 19.6 35.6 19.6H21.2L10 13Z" fill="url(#rksLogoHighlight)" opacity="0.85" />
+            <path d="M23.5 19.8H35.5C39.8 19.8 42.5 21.8 42.5 25.1C42.5 28.4 39.8 30.6 35.5 30.6H23.5V19.8Z" fill="#06091b" />
+            <path d="M10 13L21 20V56.5H13C11.3 56.5 10 55.2 10 53.5V13Z" fill="#00e5ff" opacity="0.28" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">RKS UseVerse</span>
+          <span class="brand-tagline">Explore &bull; Launch &bull; Create</span>
+        </span>
+      </a>
+
+      <!-- Desktop Center Nav Pill -->
+      <nav class="nav-pill" id="mainNav" aria-label="Primary navigation">
+        <button class="nav-item active" data-nav="home" id="navHome" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.1 2.6 11.2a1 1 0 0 0 .65 1.76H5v7a1 1 0 0 0 1 1h4.5v-5.5a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1V21H18a1 1 0 0 0 1-1v-7h1.75a1 1 0 0 0 .65-1.76L12 3.1Z"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-nav="apps" id="navApps" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          <span>Apps</span>
+        </button>
+        <button class="nav-item" data-nav="games" id="navGames" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+          <span>Games</span>
+        </button>
+        <button class="nav-item" data-nav="tools" id="navTools" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>Tools</span>
+        </button>
+        <button class="nav-item" data-nav="webapps" id="navWebApps" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Web Apps</span>
+        </button>
+        <button class="nav-item" data-nav="dashboard" id="navDashboard" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5.5v6c0 5.1 3.4 9.7 8 10.5 4.6-.8 8-5.4 8-10.5v-6L12 2zm0 5.2a3.3 3.3 0 1 1 0 6.6 3.3 3.3 0 0 1 0-6.6zm0 11.4c-2 0-3.7-1-4.7-2.5.4-1.3 2.5-2.1 4.7-2.1s4.3.8 4.7 2.1c-1 1.5-2.7 2.5-4.7 2.5z"/></svg>
+          <span>Dashboard</span>
+        </button>
+      </nav>
+
+      <!-- Header Right Controls -->
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <span class="theme-icon sun-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon moon-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+
+        <button class="signin-btn" id="signInBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2.2c-4.3 0-7.8 2.2-7.8 5v1.3h15.6v-1.3c0-2.8-3.5-5-7.8-5z"/></svg>
+          <span id="signInLabel">Sign In</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="mobile-nav-grid">
+        <button class="nav-item active" data-nav="home" type="button">Home</button>
+        <button class="nav-item" data-nav="apps" type="button">Apps</button>
+        <button class="nav-item" data-nav="games" type="button">Games</button>
+        <button class="nav-item" data-nav="tools" type="button">Tools</button>
+        <button class="nav-item" data-nav="webapps" type="button">Web Apps</button>
+        <button class="nav-item" data-nav="dashboard" type="button">Dashboard</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- Hero Section -->
+    <section class="hero-section" id="homeSection">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/hero-astronaut.jpg" alt="" class="hero-bg-img" />
+        <canvas id="starfieldCanvas" class="starfield-canvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-bottom-fade"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <h1 class="hero-title">RKS UseVerse</h1>
+          <p class="hero-subtitle">Your Ultimate Platform for Apps, Games and Web Innovations</p>
+
+          <ul class="hero-perks" aria-label="Platform highlights">
+            <li>
+              <span class="perk-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Free &amp; Secure</span>
+            </li>
+            <li>
+              <span class="perk-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Fast Access</span>
+            </li>
+            <li>
+              <span class="perk-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>No Limits</span>
+            </li>
+          </ul>
+
+          <div class="hero-cta-wrap">
+            <button class="explore-btn" id="exploreNowBtn" type="button">
+              <span>Explore Now</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-script" aria-hidden="true">
+          <span>Dream</span>
+          <span>Build</span>
+          <span>Create</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Category Filter Dock -->
+    <section class="search-dock" aria-label="Search and filter">
+      <div class="container">
+        <form class="search-bar" id="searchForm" role="search">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search for apps, games, tools or web apps..."
+            autocomplete="off"
+            aria-label="Search for apps, games, tools or web apps"
+          />
+          <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="Clear search" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <button type="submit" class="search-submit-btn" id="searchSubmitBtn">Search</button>
+        </form>
+
+        <div class="filter-pills" id="filterPills" role="tablist" aria-label="Categories">
+          <button class="filter-chip active" data-filter="all" role="tab" aria-selected="true" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+            <span>All</span>
+          </button>
+          <button class="filter-chip" data-filter="apps" role="tab" aria-selected="false" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span>Apps</span>
+          </button>
+          <button class="filter-chip" data-filter="games" role="tab" aria-selected="false" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+            <span>Games</span>
+          </button>
+          <button class="filter-chip" data-filter="tools" role="tab" aria-selected="false" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span>Tools</span>
+          </button>
+          <button class="filter-chip" data-filter="webapps" role="tab" aria-selected="false" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>Web Apps</span>
+          </button>
+          <button class="filter-chip" data-filter="featured" role="tab" aria-selected="false" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Featured</span>
+          </button>
+          <button class="filter-chip" data-filter="updated" role="tab" aria-selected="false" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span>Updated</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Collection / Catalog Section -->
+    <section class="collection-section" id="collectionSection" aria-labelledby="collectionHeading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="collectionHeading" class="section-title">
+            <span class="section-star" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <span id="sectionTitleText">Featured Collection</span>
+            <span class="result-count" id="resultCount" hidden></span>
+          </h2>
+          <div class="section-header-actions">
+            <button type="button" class="submit-app-btn" id="submitAppBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Submit App</span>
+            </button>
+            <button type="button" class="view-all-btn" id="viewAllBtn">
+              <span id="viewAllLabel">View All</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid" aria-live="polite">
+          <!-- Cards populated dynamically by app.js -->
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </div>
+          <h3>No matches found</h3>
+          <p>Try a different keyword or browse another category in UseVerse.</p>
+          <button type="button" class="filter-reset-btn" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Dashboard View (Shown when Dashboard tab is selected) -->
+    <section class="dashboard-section" id="dashboardSection" aria-labelledby="dashboardHeading" hidden>
+      <div class="container">
+        <div class="dashboard-header">
+          <div>
+            <h2 id="dashboardHeading" class="section-title">
+              <span class="section-star" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#a855f7"><path d="M12 2 4 5.5v6c0 5.1 3.4 9.7 8 10.5 4.6-.8 8-5.4 8-10.5v-6L12 2z"/></svg>
+              </span>
+              <span>Personal Dashboard</span>
+            </h2>
+            <p class="dashboard-sub" id="dashboardGreeting">Track your saved favorites, installed apps, and recent launches.</p>
+          </div>
+          <button type="button" class="view-all-btn" id="backToHomeBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span>Back to Explore</span>
+          </button>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-tile">
+            <span class="stat-num" id="statSaved">0</span>
+            <span class="stat-label">Saved Favorites</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-num" id="statInstalled">0</span>
+            <span class="stat-label">Installed Apps</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-num" id="statLaunches">0</span>
+            <span class="stat-label">Total Launches</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-num" id="statCatalog">13</span>
+            <span class="stat-label">Available Items</span>
+          </div>
+        </div>
+
+        <div class="dashboard-panels">
+          <div class="dash-panel">
+            <h3>Saved Favorites</h3>
+            <div class="dash-list" id="savedList"></div>
+          </div>
+          <div class="dash-panel">
+            <h3>Recent Activity</h3>
+            <div class="dash-list" id="recentList"></div>
+          </div>
+        </div>
+
+        <div class="dash-panel dash-backup-panel">
+          <div>
+            <h3>Workspace Backup</h3>
+            <p class="dash-empty" style="margin:4px 0 0">Export or restore your favorites, notes, bookmarks, gradient preset, and high scores as JSON.</p>
+          </div>
+          <div class="dash-backup-actions">
+            <button type="button" class="sb-btn green" id="exportBackupBtn">Export JSON</button>
+            <button type="button" class="sb-btn ghost" id="importBackupBtn">Import JSON</button>
+            <input type="file" id="importBackupInput" accept="application/json,.json" hidden />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Trust Strip + Community Card -->
+    <section class="features-strip" aria-label="Platform benefits and community">
+      <div class="container">
+        <div class="features-grid">
+          <div class="features-group">
+            <div class="feature-card">
+              <div class="feature-icon icon-secure" aria-hidden="true">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="url(#shieldGrad)"><path d="M12 2 4 5.5v6c0 5.1 3.4 9.7 8 10.5 4.6-.8 8-5.4 8-10.5v-6L12 2zm-1.1 13.7-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4-6 6z"/></svg>
+              </div>
+              <div class="feature-copy">
+                <h3>100% Secure</h3>
+                <p>Your Privacy First</p>
+              </div>
+            </div>
+
+            <div class="feature-divider" aria-hidden="true"></div>
+
+            <div class="feature-card">
+              <div class="feature-icon icon-fast" aria-hidden="true">
+                <svg width="34" height="38" viewBox="0 0 24 24" fill="url(#boltGrad)"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+              </div>
+              <div class="feature-copy">
+                <h3>Lightning Fast</h3>
+                <p>Instant Access</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-card feature-standalone">
+            <div class="feature-icon icon-cloud" aria-hidden="true">
+              <svg width="42" height="38" viewBox="0 0 24 24" fill="url(#cloudGrad)"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+            </div>
+            <div class="feature-copy">
+              <h3>Always Updated</h3>
+              <p>Get the Latest</p>
+            </div>
+          </div>
+
+          <div class="feature-card feature-standalone">
+            <div class="feature-icon icon-heart" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="url(#heartGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div class="feature-copy">
+              <h3>Made with <span class="red-heart" aria-label="love">&hearts;</span></h3>
+              <p>By RKS UseVerse</p>
+            </div>
+          </div>
+
+          <div class="community-card">
+            <div class="community-icon" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="#f3e8ff"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            </div>
+            <div class="community-copy">
+              <h3>Join Our Community</h3>
+              <p>Be a part of RKS UseVerse family!</p>
+              <button type="button" class="join-now-btn" id="joinNowBtn">
+                <span>Join Now</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expanded Landing Sections (hidden on Dashboard tab) -->
+    <div id="landingExtras">
+      <!-- Trending This Week -->
+      <section class="extra-section" id="trendingSection" aria-labelledby="trendingHeading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="trendingHeading" class="section-title">
+              <span class="section-star" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38f6ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </span>
+              <span>Trending This Week</span>
+            </h2>
+            <span class="extra-kicker">Most launched by creators</span>
+          </div>
+          <div class="trending-grid" id="trendingGrid"></div>
+        </div>
+      </section>
+
+      <!-- Release Changelog + User Reviews -->
+      <section class="extra-section" id="changelogReviewsSection" aria-label="Changelog and reviews">
+        <div class="container dual-grid">
+          <div class="extra-panel">
+            <h2 class="section-title" style="margin-bottom:16px">
+              <span class="section-star" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              </span>
+              <span>Release Changelog</span>
+            </h2>
+            <ol class="changelog-list">
+              <li>
+                <span class="cl-ver">v4.2</span>
+                <div>
+                  <strong>Cosmic Memory, Dev Tools &amp; Backup Sync</strong>
+                  <p>Added the Cosmic Memory matching game, Dev Encode/Hash &amp; CSS Glass Generator tabs in Pro Tools, shareable deep links, Dashboard JSON backup/restore, and SEO previews.</p>
+                </div>
+              </li>
+              <li>
+                <span class="cl-ver">v4.0</span>
+                <div>
+                  <strong>PWA Offline Install &amp; Multi-Tool Suite</strong>
+                  <p>Added installable manifest &amp; service worker, Submit App creator modal, JSON Formatter, Unit Converter, WCAG Contrast Checker, and arcade difficulty + SFX toggles.</p>
+                </div>
+              </li>
+              <li>
+                <span class="cl-ver">v3.2</span>
+                <div>
+                  <strong>12 Interactive Mini-Apps &amp; Games</strong>
+                  <p>Every catalog card now launches a working browser experience—including Orbit Runner, CodeSpark Editor, Chroma Studio, Pulse Synth Radio, and QuickBench Pro.</p>
+                </div>
+              </li>
+              <li>
+                <span class="cl-ver">v3.0</span>
+                <div>
+                  <strong>Cosmic Redesign &amp; Personal Dashboard</strong>
+                  <p>Introduced the Galactic Light/Dark switcher, glowing hero starfield, live search, saved favorites, and local launch history.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="extra-panel">
+            <h2 class="section-title" style="margin-bottom:16px">
+              <span class="section-star" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <span>Creator Reviews</span>
+            </h2>
+            <div class="reviews-stack">
+              <article class="review-card">
+                <div class="review-top">
+                  <span class="review-avatar">AR</span>
+                  <div><strong>Aarav Rao</strong><span>Indie Web Builder</span></div>
+                  <span class="review-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </div>
+                <p>&ldquo;Having Pro Tools Suite, Chroma Studio, and CodeSpark one click away replaced five separate browser tabs.&rdquo;</p>
+              </article>
+              <article class="review-card">
+                <div class="review-top">
+                  <span class="review-avatar alt">ML</span>
+                  <div><strong>Maya Lin</strong><span>UI Designer</span></div>
+                  <span class="review-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </div>
+                <p>&ldquo;The cosmic dark theme looks incredible, and the contrast checker inside Pro Tools is genuinely useful every day.&rdquo;</p>
+              </article>
+              <article class="review-card">
+                <div class="review-top">
+                  <span class="review-avatar cyan">DK</span>
+                  <div><strong>Devon Kim</strong><span>Game Hobbyist</span></div>
+                  <span class="review-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </div>
+                <p>&ldquo;Orbit Runner on Pro mode with the Web Audio synth playing is way too addicting during coffee breaks.&rdquo;</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="extra-section" id="faqSection" aria-labelledby="faqHeading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="faqHeading" class="section-title">
+              <span class="section-star" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </span>
+              <span>Frequently Asked Questions</span>
+            </h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Is RKS UseVerse free and safe to use?</summary>
+              <p>Yes. All 12 built-in apps, games, and developer tools run 100% locally in your browser with zero ads, trackers, or required sign-ups.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I install RKS UseVerse offline?</summary>
+              <p>Yes. When hosted over HTTPS or localhost, the included service worker and manifest make it an installable Progressive Web App (PWA) that works offline.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Where is my saved data stored?</summary>
+              <p>Sign in with Google to save and sync your favorites, custom submitted apps, notes, bookmarks, gradients, high scores, and theme preference across devices.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do I add my own app or link to the catalog?</summary>
+              <p>Click <strong>+ Submit App</strong> in the Featured Collection header to add a custom card with your own title, category, badge, and built-in tool type.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">&copy; <span id="currentYear">2026</span> <strong>RKS UseVerse</strong> &middot; Explore &bull; Launch &bull; Create</p>
+      <div class="footer-links">
+        <a href="#apps" data-footer-nav="apps">Apps</a>
+        <a href="#games" data-footer-nav="games">Games</a>
+        <a href="#tools" data-footer-nav="tools">Tools</a>
+        <a href="#webapps" data-footer-nav="webapps">Web Apps</a>
+        <a href="#community" id="footerCommunityLink">Community</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App / Launch Interactive Modal -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle" hidden>
+    <div class="modal-card modal-wide">
+      <button type="button" class="modal-close" data-close-modal="appModal" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="appModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Sign In Modal (Google Sign-In) -->
+  <div class="modal-backdrop" id="signInModal" role="dialog" aria-modal="true" aria-labelledby="signInModalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="signInModal" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="auth-header">
+        <h2 id="signInModalTitle">Welcome to RKS UseVerse</h2>
+        <p id="authSubtitle">Sign in with Google to save your favorites, custom apps, and dashboard.</p>
+      </div>
+      <div class="modal-form">
+        <button type="button" class="modal-primary-btn" id="googleSignInBtn" style="display:inline-flex;align-items:center;justify-content:center;gap:10px">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>
+          <span>Sign in with Google</span>
+        </button>
+        <a id="openExternalAuthLink" href="#" target="_blank" rel="noopener noreferrer" class="modal-secondary-btn" style="text-align:center;display:none">Open in Browser to Sign In</a>
+        <button type="button" class="modal-secondary-btn" id="signOutBtn" hidden>Sign Out</button>
+        <p id="authErrorMsg" role="alert" style="font-size:0.82rem;color:#fb7185;text-align:center;display:none"></p>
+      </div>
+      <p class="modal-note">Your workspace stays private to your Google account.</p>
+    </div>
+  </div>
+
+  <!-- Community Modal -->
+  <div class="modal-backdrop" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="communityModalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="communityModal" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="auth-header">
+        <div class="community-modal-badge">RKS Family &middot; 15K+ Creators</div>
+        <h2 id="communityModalTitle">Join Our Community</h2>
+        <p>Get early access to new apps, galaxy games, pro tools, and creator drops.</p>
+      </div>
+      <form id="communityForm" class="modal-form">
+        <label class="form-field">
+          <span>Your Email</span>
+          <input type="email" id="communityEmail" placeholder="creator@example.com" required />
+        </label>
+        <label class="form-field">
+          <span>Primary Interest</span>
+          <select id="communityInterest">
+            <option value="All">Everything (Apps, Games &amp; Tools)</option>
+            <option value="Apps">Apps &amp; Launchers</option>
+            <option value="Games">Galaxy Games</option>
+            <option value="Tools">Pro Tools &amp; Utilities</option>
+            <option value="Web Apps">Web Innovations</option>
+          </select>
+        </label>
+        <button type="submit" class="modal-primary-btn">Join RKS UseVerse Family</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Submit App Creator Modal -->
+  <div class="modal-backdrop" id="submitAppModal" role="dialog" aria-modal="true" aria-labelledby="submitAppModalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="submitAppModal" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="auth-header">
+        <div class="community-modal-badge">Creator Studio</div>
+        <h2 id="submitAppModalTitle">Submit to RKS UseVerse</h2>
+        <p>Add your own app, game, tool, or web link directly to the catalog.</p>
+      </div>
+      <form id="submitAppForm" class="modal-form">
+        <label class="form-field">
+          <span>Title</span>
+          <input type="text" id="subTitle" placeholder="e.g. Pixel Sketch" required maxlength="32" />
+        </label>
+        <label class="form-field">
+          <span>Short Subtitle</span>
+          <input type="text" id="subSubtitle" placeholder="e.g. Quick Draw Pad" required maxlength="36" />
+        </label>
+        <div class="form-row-2">
+          <label class="form-field">
+            <span>Category</span>
+            <select id="subCategory">
+              <option value="apps">Apps</option>
+              <option value="games">Games</option>
+              <option value="tools">Tools</option>
+              <option value="webapps">Web Apps</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Badge</span>
+            <select id="subBadge">
+              <option value="NEW">NEW</option>
+              <option value="HOT">HOT</option>
+              <option value="UPD">UPD</option>
+            </select>
+          </label>
+        </div>
+        <label class="form-field">
+          <span>Built-in Sandbox / Mode</span>
+          <select id="subSandbox">
+            <option value="web">Cosmic Bookmarks / Web Link</option>
+            <option value="notes">Markdown Scratchpad</option>
+            <option value="codepad">Live HTML/CSS/JS Pad</option>
+            <option value="chroma">Gradient &amp; Palette Lab</option>
+            <option value="password">Pro Tools Multi-Suite</option>
+            <option value="game">Star Catcher Game</option>
+            <option value="orbit">Orbit Runner Game</option>
+            <option value="memory">Cosmic Memory (Match Game)</option>
+            <option value="reaction">Reaction Tester</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>Description</span>
+          <textarea id="subDesc" class="sb-textarea" style="min-height:74px;font-family:var(--font-body)" placeholder="What does your creation do?" required maxlength="220"></textarea>
+        </label>
+        <button type="submit" class="modal-primary-btn">Publish to My Catalog</button>
+      </form>
+      <p class="modal-note">Custom items are saved to your Google account and can be deleted anytime.</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="firebase-client.js"></script>
+  <script src="qr.js"></script>
+  <script src="sandboxes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

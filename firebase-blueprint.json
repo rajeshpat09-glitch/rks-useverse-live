@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "UserState": {
+      "title": "User Workspace State",
+      "description": "Per-user favorites, preferences, scores, and mini-app data",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the owner", "maxLength": 128 },
+        "theme": { "type": "string", "description": "dark or light theme", "maxLength": 16 },
+        "favorites": { "type": "array", "description": "Saved item IDs" },
+        "installed": { "type": "array", "description": "Installed app IDs" },
+        "recent": { "type": "array", "description": "Recent launch entries" },
+        "launches": { "type": "integer", "description": "Total launch count", "minimum": 0, "maximum": 1000000000 },
+        "highScore": { "type": "integer", "description": "Star Catcher high score", "minimum": 0, "maximum": 1000000 },
+        "orbitBest": { "type": "integer", "description": "Orbit Runner high score", "minimum": 0, "maximum": 1000000 },
+        "rxBest": { "type": "integer", "description": "Best reaction time in ms", "minimum": 0, "maximum": 600000 },
+        "sfxMuted": { "type": "boolean", "description": "Arcade SFX mute state" },
+        "noteText": { "type": "string", "description": "Markdown scratchpad text", "maxLength": 20000 },
+        "codeSnippet": { "type": "string", "description": "CodeSpark editor snippet", "maxLength": 20000 },
+        "chroma": { "type": "object", "description": "Saved gradient preset" },
+        "bookmarks": { "type": "array", "description": "Saved cosmic bookmarks" },
+        "vault": { "type": "array", "description": "Demo locker entries" },
+        "driveFiles": { "type": "array", "description": "Local file metadata list" },
+        "updatedAt": { "type": "string", "description": "ISO-8601 UTC timestamp of last update", "maxLength": 30 }
+      },
+      "required": ["ownerId", "updatedAt"]
+    },
+    "CustomApp": {
+      "title": "Custom Submitted App",
+      "description": "User-submitted app, game, tool, or web link in the creator catalog",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the creator", "maxLength": 128 },
+        "title": { "type": "string", "description": "Display title", "maxLength": 32 },
+        "subtitle": { "type": "string", "description": "Short subtitle", "maxLength": 36 },
+        "category": { "type": "string", "description": "apps, games, tools, or webapps", "maxLength": 16 },
+        "badge": { "type": "string", "description": "NEW, HOT, or UPD", "maxLength": 8 },
+        "sandbox": { "type": "string", "description": "Built-in sandbox mode key", "maxLength": 24 },
+        "description": { "type": "string", "description": "Short description", "maxLength": 220 },
+        "createdAt": { "type": "string", "description": "ISO-8601 UTC creation timestamp", "maxLength": 30 }
+      },
+      "required": ["ownerId", "title", "subtitle", "category", "badge", "sandbox", "description", "createdAt"]
+    },
+    "CommunitySignup": {
+      "title": "Community Signup",
+      "description": "Authenticated user community membership interest submission",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the member", "maxLength": 128 },
+        "email": { "type": "string", "description": "Contact email address", "maxLength": 160 },
+        "interest": { "type": "string", "description": "Primary interest area", "maxLength": 32 },
+        "createdAt": { "type": "string", "description": "ISO-8601 UTC creation timestamp", "maxLength": 30 }
+      },
+      "required": ["ownerId", "email", "interest", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/userStates/{userId}": {
+      "schema": "UserState",
+      "description": "Private workspace state owned by the authenticated user"
+    },
+    "/customApps/{appId}": {
+      "schema": "CustomApp",
+      "description": "Custom catalog items owned by the authenticated creator"
+    },
+    "/communitySignups/{signupId}": {
+      "schema": "CommunitySignup",
+      "description": "Community signup entries owned by the authenticated user"
+    }
+  }
+}

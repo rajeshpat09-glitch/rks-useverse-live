@@ -1,0 +1,12 @@
+{
+  "name": "rks-useverse",
+  "version": "4.0.0",
+  "private": true,
+  "description": "RKS UseVerse — Cosmic platform for apps, games, pro tools, and web innovations.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

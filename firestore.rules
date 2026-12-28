@@ -1,0 +1,204 @@
+rules_version = '2';
+
+// Assumed Data Model:
+//   Collection userStates (ID: {userId} matching Firebase Auth UID) ->
+//     ownerId: string (required, immutable, == request.auth.uid, size <= 128)
+//     theme: string (optional, 'dark' | 'light')
+//     favorites: list (optional, string IDs, size <= 50)
+//     installed: list (optional, string IDs, size <= 50)
+//     recent: list (optional, size <= 8)
+//     launches: int (optional, 0..1000000000)
+//     highScore: int (optional, 0..1000000)
+//     orbitBest: int (optional, 0..1000000)
+//     rxBest: int (optional, 0..600000)
+//     sfxMuted: bool (optional)
+//     noteText: string (optional, size <= 20000)
+//     codeSnippet: string (optional, size <= 20000)
+//     chroma: map (optional, keys: c1, c2 (hex colors), angle (0..360))
+//     bookmarks: list (optional, size <= 30)
+//     vault: list (optional, size <= 30)
+//     driveFiles: list (optional, size <= 20)
+//     updatedAt: string (required, ISO-8601 UTC timestamp)
+//   Collection customApps (ID: custom-*) ->
+//     ownerId: string (required, immutable, == request.auth.uid, size <= 128)
+//     title: string (required, non-blank, 1..32 chars)
+//     subtitle: string (required, non-blank, 1..36 chars)
+//     category: string (required, 'apps' | 'games' | 'tools' | 'webapps')
+//     badge: string (required, 'NEW' | 'HOT' | 'UPD')
+//     sandbox: string (required, allowlisted sandbox key)
+//     description: string (required, non-blank, 1..220 chars)
+//     createdAt: string (required, immutable, ISO-8601 UTC timestamp)
+//   Collection communitySignups (ID: signup-*) ->
+//     ownerId: string (required, immutable, == request.auth.uid, size <= 128)
+//     email: string (required, valid email, size <= 160)
+//     interest: string (required, 'All' | 'Apps' | 'Games' | 'Tools' | 'Web Apps')
+//     createdAt: string (required, immutable, ISO-8601 UTC timestamp)
+//
+// Access Matrix:
+//   userStates/{userId}: get, create, update, delete -> owner only (userId == request.auth.uid)
+//   customApps/{appId}: get, list, create, delete -> owner only (ownerId == request.auth.uid); update denied
+//   communitySignups/{signupId}: get, list, create, delete -> owner only (ownerId == request.auth.uid); update denied
+//   All other paths: denied by default
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 5
+        && email.size() <= 160
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$");
+    }
+
+    function isValidIsoTimestamp(ts) {
+      return ts is string
+        && ts.size() >= 20
+        && ts.size() <= 30
+        && ts.matches("^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d([.]\\d{1,3})?Z$");
+    }
+
+    function isValidHexColor(color) {
+      return color is string
+        && color.size() >= 4
+        && color.size() <= 9
+        && color.matches("^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$");
+    }
+
+    function isNonBlankString(val, maxLen) {
+      return val is string
+        && val.size() >= 1
+        && val.size() <= maxLen
+        && val.trim().size() >= 1;
+    }
+
+    function isValidChroma(chroma) {
+      return chroma is map
+        && chroma.keys().hasAll(['c1', 'c2', 'angle'])
+        && chroma.keys().hasOnly(['c1', 'c2', 'angle'])
+        && isValidHexColor(chroma.c1)
+        && isValidHexColor(chroma.c2)
+        && chroma.angle is number
+        && chroma.angle >= 0
+        && chroma.angle <= 360;
+    }
+
+    function isValidIdList(listVal, maxLen) {
+      return listVal is list
+        && listVal.size() <= maxLen
+        && (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() <= 64));
+    }
+
+    function isValidUserState(data, userId) {
+      return data.keys().hasAll(['ownerId', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'theme', 'favorites', 'installed', 'recent',
+          'launches', 'highScore', 'orbitBest', 'rxBest', 'sfxMuted',
+          'noteText', 'codeSnippet', 'chroma', 'bookmarks', 'vault',
+          'driveFiles', 'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId.size() <= 128
+        && isValidIsoTimestamp(data.updatedAt)
+        && data.get('theme', 'dark') in ['dark', 'light']
+        && isValidIdList(data.get('favorites', []), 50)
+        && isValidIdList(data.get('installed', []), 50)
+        && data.get('recent', []) is list
+        && data.get('recent', []).size() <= 8
+        && data.get('launches', 0) is int
+        && data.get('launches', 0) >= 0
+        && data.get('launches', 0) <= 1000000000
+        && data.get('highScore', 0) is int
+        && data.get('highScore', 0) >= 0
+        && data.get('highScore', 0) <= 1000000
+        && data.get('orbitBest', 0) is int
+        && data.get('orbitBest', 0) >= 0
+        && data.get('orbitBest', 0) <= 1000000
+        && data.get('rxBest', 0) is int
+        && data.get('rxBest', 0) >= 0
+        && data.get('rxBest', 0) <= 600000
+        && data.get('sfxMuted', false) is bool
+        && data.get('noteText', '') is string
+        && data.get('noteText', '').size() <= 20000
+        && data.get('codeSnippet', '') is string
+        && data.get('codeSnippet', '').size() <= 20000
+        && isValidChroma(data.get('chroma', { 'c1': '#9333ea', 'c2': '#22d3ee', 'angle': 135 }))
+        && data.get('bookmarks', []) is list
+        && data.get('bookmarks', []).size() <= 30
+        && data.get('vault', []) is list
+        && data.get('vault', []).size() <= 30
+        && data.get('driveFiles', []) is list
+        && data.get('driveFiles', []).size() <= 20;
+    }
+
+    function isValidCustomApp(data) {
+      return data.keys().hasAll(['ownerId', 'title', 'subtitle', 'category', 'badge', 'sandbox', 'description', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'subtitle', 'category', 'badge', 'sandbox', 'description', 'createdAt'])
+        && data.ownerId is string
+        && data.ownerId.size() <= 128
+        && isNonBlankString(data.title, 32)
+        && isNonBlankString(data.subtitle, 36)
+        && data.category in ['apps', 'games', 'tools', 'webapps']
+        && data.badge in ['NEW', 'HOT', 'UPD']
+        && data.sandbox in ['web', 'notes', 'codepad', 'chroma', 'password', 'game', 'orbit', 'reaction', 'memory', 'install', 'synth', 'vault', 'drive']
+        && isNonBlankString(data.description, 220)
+        && isValidIsoTimestamp(data.createdAt);
+    }
+
+    function isValidCommunitySignup(data) {
+      return data.keys().hasAll(['ownerId', 'email', 'interest', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'email', 'interest', 'createdAt'])
+        && data.ownerId is string
+        && data.ownerId.size() <= 128
+        && isValidEmail(data.email)
+        && data.interest in ['All', 'Apps', 'Games', 'Tools', 'Web Apps']
+        && isValidIsoTimestamp(data.createdAt);
+    }
+
+    match /userStates/{userId} {
+      allow get, delete: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && isValidUserState(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidUserState(request.resource.data, userId)
+        && areImmutableFieldsUnchanged(['ownerId']);
+    }
+
+    match /customApps/{appId} {
+      allow get: if isAuthenticated() && resource.data.get('ownerId', '') == request.auth.uid;
+      allow list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && appId.size() <= 128
+        && appId.matches("^custom-[a-zA-Z0-9_-]+$")
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidCustomApp(request.resource.data);
+      allow delete: if isAuthenticated() && resource.data.get('ownerId', '') == request.auth.uid;
+    }
+
+    match /communitySignups/{signupId} {
+      allow get: if isAuthenticated() && resource.data.get('ownerId', '') == request.auth.uid;
+      allow list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && signupId.size() <= 180
+        && signupId.matches("^signup-[a-zA-Z0-9_-]+$")
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidCommunitySignup(request.resource.data);
+      allow delete: if isAuthenticated() && resource.data.get('ownerId', '') == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
