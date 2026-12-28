@@ -204,7 +204,7 @@
   const NOTE_FOLDERS = ['Ideas', 'Tasks', 'Code'];
   const DEFAULT_FOLDERS = {
     Ideas: DEFAULT_NOTE,
-    Tasks: '# Tasks\n\n- Finish RKS UseVerse polish\n- Share live URL with friends',
+    Tasks: '# Tasks\n\n- [x] Launch RKS UseVerse live on Cloud Run & GitHub Pages\n- [ ] Test Google Sign-In cross-site sync\n- [ ] Share a deep link with friends',
     Code: '# Code Snippets\n\n- `npm start` runs local server\n- `sw.js` caches app shell'
   };
 
@@ -495,6 +495,7 @@
             <div class="sb-row">
               <button type="button" class="sb-btn ghost active" id="noteEditTab">Edit</button>
               <button type="button" class="sb-btn ghost" id="notePreviewTab">Preview</button>
+              <button type="button" class="sb-btn ghost" id="noteChecklistTab">Checklist</button>
               <button type="button" class="sb-btn green" id="noteExportBtn">Export .md</button>
             </div>
           </div>
@@ -503,6 +504,17 @@
           </div>
           <textarea id="noteTextarea" class="sb-textarea" aria-label="Markdown notes">${escapeHTML(activeText)}</textarea>
           <div id="notePreview" class="md-preview" hidden></div>
+          <div id="noteChecklistPanel" class="note-checklist-panel" hidden>
+            <div class="cl-progress-row">
+              <span class="sb-stats" id="clProgressText">0 / 0 done &middot; 0%</span>
+              <div class="cl-progress-track"><div class="cl-progress-fill" id="clProgressFill" style="width:0%"></div></div>
+            </div>
+            <div id="clTaskList" class="cl-task-list"></div>
+            <form id="clAddForm" class="sb-row" style="margin-top:8px">
+              <input type="text" id="clAddInput" class="sb-input" placeholder="Add a new task..." maxlength="120" style="flex:1;min-width:120px" />
+              <button type="submit" class="sb-btn green">Add</button>
+            </form>
+          </div>
           <div class="sb-row" style="justify-content:space-between;margin-top:8px">
             <span class="sb-stats" id="noteStats">0 words &middot; 0 chars</span>
             <span class="sb-stats" id="noteFolderLabel">Folder: ${escapeHTML(activeFolder)}</span>
@@ -661,6 +673,31 @@
           </div>
           <div class="mem-grid" id="memGrid" aria-label="Cosmic Memory card grid"></div>
           <p class="sb-stats" id="memStatus" style="margin-top:8px;text-align:center">Flip two tiles to find matching cosmic pairs!</p>
+        </div>`;
+    }
+
+    if (sb === 'typer') {
+      return `
+        <div class="sandbox-box">
+          <div class="sb-header">
+            <h4>Star Typer Arcade</h4>
+            <span class="sb-stats">WPM: <strong id="typerWpm">0</strong> &middot; Acc: <strong id="typerAcc">100%</strong> &middot; Best: <strong id="typerBest">—</strong></span>
+          </div>
+          <div class="sb-row" style="justify-content:space-between;margin-bottom:8px">
+            <div class="sb-row" id="typerDiffBtns" style="gap:5px">
+              <button type="button" class="sb-btn ghost active" data-tdiff="easy">Easy</button>
+              <button type="button" class="sb-btn ghost" data-tdiff="normal">Normal</button>
+              <button type="button" class="sb-btn ghost" data-tdiff="pro">Pro</button>
+            </div>
+            <div class="sb-row" style="gap:5px">
+              <span class="sb-stats">Time: <strong id="typerTime">30s</strong></span>
+              <button type="button" class="sb-btn ghost" id="typerSfxBtn">${state.sfxMuted ? 'SFX Off' : 'SFX On'}</button>
+              <button type="button" class="sb-btn green" id="typerStartBtn">Start</button>
+            </div>
+          </div>
+          <div class="typer-prompt" id="typerPrompt" aria-live="polite">Press <strong>Start</strong> and type the cosmic words as fast as you can!</div>
+          <input type="text" id="typerInput" class="sb-input typer-input" placeholder="Click Start, then type here..." autocomplete="off" spellcheck="false" disabled />
+          <p class="sb-stats" id="typerStatus" style="margin-top:8px;text-align:center">Combo: <strong id="typerCombo">0</strong> &middot; Clear prompts to keep your streak alive.</p>
         </div>`;
     }
 
@@ -1247,20 +1284,86 @@
     if (sb === 'notes') {
       const ta = document.getElementById('noteTextarea');
       const prev = document.getElementById('notePreview');
+      const clPanel = document.getElementById('noteChecklistPanel');
+      const clList = document.getElementById('clTaskList');
+      const clProgText = document.getElementById('clProgressText');
+      const clProgFill = document.getElementById('clProgressFill');
+      const clAddForm = document.getElementById('clAddForm');
+      const clAddInput = document.getElementById('clAddInput');
       const stats = document.getElementById('noteStats');
       const editTab = document.getElementById('noteEditTab');
       const prevTab = document.getElementById('notePreviewTab');
+      const clTab = document.getElementById('noteChecklistTab');
       const exportBtn = document.getElementById('noteExportBtn');
       const folderLabel = document.getElementById('noteFolderLabel');
       const folderBtns = document.querySelectorAll('[data-nfolder]');
 
       const folderState = decodeNoteFolders(state.noteText);
+      let activeMode = 'edit';
 
       const updateStats = () => {
         const text = ta.value;
         const words = text.trim() ? text.trim().split(/\s+/).length : 0;
         stats.textContent = `${words} words · ${text.length} chars`;
       };
+
+      const parseChecklistLines = (md) => {
+        const lines = md.split('\n');
+        const items = [];
+        lines.forEach((line, idx) => {
+          const mTask = line.match(/^\s*[-*]\s+\[([ xX])\]\s+(.*)$/);
+          if (mTask) {
+            items.push({ lineIdx: idx, checked: mTask[1].toLowerCase() === 'x', text: mTask[2] });
+            return;
+          }
+          const mBullet = line.match(/^\s*[-*]\s+(.*)$/);
+          if (mBullet && mBullet[1].trim()) {
+            items.push({ lineIdx: idx, checked: false, text: mBullet[1] });
+          }
+        });
+        return { lines, items };
+      };
+
+      const renderChecklist = () => {
+        const { items } = parseChecklistLines(ta.value);
+        const doneCount = items.filter((t) => t.checked).length;
+        const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+        clProgText.textContent = `${doneCount} / ${items.length} done · ${pct}%`;
+        clProgFill.style.width = `${pct}%`;
+        clList.innerHTML = items.length
+          ? items.map((t) => `
+              <div class="cl-task-row ${t.checked ? 'done' : ''}">
+                <label>
+                  <input type="checkbox" data-cl-toggle="${t.lineIdx}" ${t.checked ? 'checked' : ''} />
+                  <span>${escapeHTML(t.text)}</span>
+                </label>
+                <button type="button" class="bm-del" data-cl-del="${t.lineIdx}" aria-label="Delete task">&times;</button>
+              </div>
+            `).join('')
+          : `<p class="dash-empty" style="margin:6px 0">No tasks in this folder yet. Add one below!</p>`;
+      };
+
+      const syncNoteText = () => {
+        folderState.folders[folderState.active] = ta.value;
+        state.noteText = encodeNoteFolders(folderState);
+        saveState();
+        updateStats();
+        if (activeMode === 'preview') prev.innerHTML = renderMarkdownSafe(ta.value, escapeHTML);
+        if (activeMode === 'checklist') renderChecklist();
+      };
+
+      const setMode = (mode) => {
+        activeMode = mode;
+        editTab.classList.toggle('active', mode === 'edit');
+        prevTab.classList.toggle('active', mode === 'preview');
+        clTab.classList.toggle('active', mode === 'checklist');
+        ta.hidden = mode !== 'edit';
+        prev.hidden = mode !== 'preview';
+        clPanel.hidden = mode !== 'checklist';
+        if (mode === 'preview') prev.innerHTML = renderMarkdownSafe(ta.value, escapeHTML);
+        if (mode === 'checklist') renderChecklist();
+      };
+
       updateStats();
 
       folderBtns.forEach((btn) => {
@@ -1270,33 +1373,60 @@
           folderBtns.forEach((b) => b.classList.toggle('active', b === btn));
           ta.value = folderState.folders[folderState.active] || '';
           folderLabel.textContent = `Folder: ${folderState.active}`;
-          if (!prev.hidden) prev.innerHTML = renderMarkdownSafe(ta.value, escapeHTML);
           state.noteText = encodeNoteFolders(folderState);
           saveState();
           updateStats();
+          if (folderState.active === 'Tasks') {
+            setMode('checklist');
+          } else if (activeMode === 'preview') {
+            prev.innerHTML = renderMarkdownSafe(ta.value, escapeHTML);
+          } else if (activeMode === 'checklist') {
+            renderChecklist();
+          }
         });
       });
 
-      ta.addEventListener('input', () => {
-        folderState.folders[folderState.active] = ta.value;
-        state.noteText = encodeNoteFolders(folderState);
-        saveState();
-        updateStats();
+      ta.addEventListener('input', syncNoteText);
+      editTab.addEventListener('click', () => setMode('edit'));
+      prevTab.addEventListener('click', () => setMode('preview'));
+      clTab.addEventListener('click', () => setMode('checklist'));
+
+      clList.addEventListener('change', (e) => {
+        const box = e.target.closest('[data-cl-toggle]');
+        if (!box) return;
+        const lineIdx = Number(box.dataset.clToggle);
+        const lines = ta.value.split('\n');
+        const line = lines[lineIdx];
+        if (typeof line !== 'string') return;
+        if (/^\s*[-*]\s+\[[ xX]\]\s+/.test(line)) {
+          lines[lineIdx] = line.replace(/\[([ xX])\]/, box.checked ? '[x]' : '[ ]');
+        } else {
+          lines[lineIdx] = line.replace(/^(\s*[-*]\s+)/, box.checked ? '$1[x] ' : '$1[ ] ');
+        }
+        ta.value = lines.join('\n');
+        playSfx(state, box.checked ? 640 : 420, 0.05, 'sine', 0.04);
+        syncNoteText();
       });
 
-      editTab.addEventListener('click', () => {
-        editTab.classList.add('active');
-        prevTab.classList.remove('active');
-        ta.hidden = false;
-        prev.hidden = true;
+      clList.addEventListener('click', (e) => {
+        const del = e.target.closest('[data-cl-del]');
+        if (!del) return;
+        const lineIdx = Number(del.dataset.clDel);
+        const lines = ta.value.split('\n');
+        lines.splice(lineIdx, 1);
+        ta.value = lines.join('\n');
+        syncNoteText();
       });
 
-      prevTab.addEventListener('click', () => {
-        prevTab.classList.add('active');
-        editTab.classList.remove('active');
-        prev.innerHTML = renderMarkdownSafe(ta.value, escapeHTML);
-        ta.hidden = true;
-        prev.hidden = false;
+      clAddForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = clAddInput.value.trim();
+        if (!text) return;
+        const prefix = ta.value.trim().length ? '\n' : `# ${folderState.active}\n\n`;
+        ta.value = `${ta.value.replace(/\s*$/, '')}${prefix}- [ ] ${text}`;
+        clAddInput.value = '';
+        playSfx(state, 560, 0.05, 'triangle', 0.04);
+        syncNoteText();
       });
 
       exportBtn.addEventListener('click', () => {
@@ -1309,6 +1439,10 @@
         URL.revokeObjectURL(url);
         showToast(`Exported nova-${folderState.active.toLowerCase()}.md`, 'success');
       });
+
+      if (folderState.active === 'Tasks') {
+        setMode('checklist');
+      }
     }
 
     if (sb === 'orbit') {
@@ -1900,6 +2034,197 @@
       });
 
       buildDeck();
+    }
+
+    if (sb === 'typer') {
+      const promptEl = document.getElementById('typerPrompt');
+      const inputEl = document.getElementById('typerInput');
+      const wpmEl = document.getElementById('typerWpm');
+      const accEl = document.getElementById('typerAcc');
+      const bestEl = document.getElementById('typerBest');
+      const timeEl = document.getElementById('typerTime');
+      const comboEl = document.getElementById('typerCombo');
+      const statusEl = document.getElementById('typerStatus');
+      const startBtn = document.getElementById('typerStartBtn');
+      const sfxBtn = document.getElementById('typerSfxBtn');
+      const diffBtns = document.querySelectorAll('[data-tdiff]');
+
+      const TDIFF = {
+        easy: {
+          secs: 30,
+          pool: ['orbit', 'comet', 'lunar', 'nova', 'pulse', 'spark', 'craft', 'cloud', 'prism', 'laser', 'star', 'solar', 'astro', 'glow', 'swift', 'quest']
+        },
+        normal: {
+          secs: 45,
+          pool: [
+            'launch your next cosmic app',
+            'build fast with clean code',
+            'explore stars and galaxies',
+            'save notes across every device',
+            'orbit past incoming asteroids',
+            'design crisp dark mode cards'
+          ]
+        },
+        pro: {
+          secs: 60,
+          pool: [
+            'const launch = () => orbit.boost(9000);',
+            'firestore rules enforce least privilege',
+            'service workers cache offline shells fast',
+            'encode utf8 strings safely into base64',
+            'deep links open exact pro tools tabs'
+          ]
+        }
+      };
+
+      window.__rksTyperBest = window.__rksTyperBest || {};
+      let diff = 'easy';
+      let currentTarget = '';
+      let timer = null;
+      let secsLeft = TDIFF.easy.secs;
+      let startedAt = 0;
+      let correctChars = 0;
+      let totalTyped = 0;
+      let combo = 0;
+      let active = false;
+
+      onCleanup(() => { if (timer) clearInterval(timer); });
+
+      const updateBest = () => {
+        const b = window.__rksTyperBest[diff];
+        bestEl.textContent = b ? `${b} WPM` : '—';
+      };
+
+      const pickPrompt = () => {
+        const pool = TDIFF[diff].pool;
+        let next = pool[Math.floor(Math.random() * pool.length)];
+        if (pool.length > 1 && next === currentTarget) {
+          next = pool[(pool.indexOf(next) + 1) % pool.length];
+        }
+        currentTarget = next;
+        renderPrompt('');
+      };
+
+      const renderPrompt = (typed) => {
+        let html = '';
+        for (let i = 0; i < currentTarget.length; i += 1) {
+          const ch = escapeHTML(currentTarget[i]);
+          if (i < typed.length) {
+            html += `<span class="${typed[i] === currentTarget[i] ? 'typer-ok' : 'typer-bad'}">${ch}</span>`;
+          } else if (i === typed.length) {
+            html += `<span class="typer-cur">${ch}</span>`;
+          } else {
+            html += ch;
+          }
+        }
+        promptEl.innerHTML = html;
+      };
+
+      const updateMetrics = () => {
+        const elapsedMin = Math.max((Date.now() - startedAt) / 60000, 1 / 60);
+        const wpm = Math.round((correctChars / 5) / elapsedMin);
+        const acc = totalTyped ? Math.round((correctChars / totalTyped) * 100) : 100;
+        wpmEl.textContent = String(wpm);
+        accEl.textContent = `${acc}%`;
+        comboEl.textContent = String(combo);
+        return wpm;
+      };
+
+      const finishRound = () => {
+        active = false;
+        if (timer) { clearInterval(timer); timer = null; }
+        inputEl.disabled = true;
+        const finalWpm = updateMetrics();
+        const prev = window.__rksTyperBest[diff];
+        if (!prev || finalWpm > prev) {
+          window.__rksTyperBest[diff] = finalWpm;
+          updateBest();
+        }
+        startBtn.textContent = 'Play Again';
+        statusEl.textContent = `Time's up! ${finalWpm} WPM · ${accEl.textContent} accuracy · Combo ${combo}`;
+        playSfx(state, 520, 0.16, 'triangle', 0.06);
+        logActivity(item, `Star Typer (${diff}): ${finalWpm} WPM`);
+        showToast(`Star Typer finished — ${finalWpm} WPM!`, 'success');
+      };
+
+      diffBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          diffBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          diff = btn.dataset.tdiff;
+          if (timer) { clearInterval(timer); timer = null; }
+          active = false;
+          inputEl.disabled = true;
+          inputEl.value = '';
+          secsLeft = TDIFF[diff].secs;
+          timeEl.textContent = `${secsLeft}s`;
+          startBtn.textContent = 'Start';
+          promptEl.innerHTML = 'Press <strong>Start</strong> and type the cosmic words as fast as you can!';
+          updateBest();
+        });
+      });
+
+      sfxBtn.addEventListener('click', () => {
+        state.sfxMuted = !state.sfxMuted;
+        sfxBtn.textContent = state.sfxMuted ? 'SFX Off' : 'SFX On';
+        saveState();
+      });
+
+      startBtn.addEventListener('click', () => {
+        if (timer) clearInterval(timer);
+        active = true;
+        correctChars = 0;
+        totalTyped = 0;
+        combo = 0;
+        secsLeft = TDIFF[diff].secs;
+        startedAt = Date.now();
+        wpmEl.textContent = '0';
+        accEl.textContent = '100%';
+        comboEl.textContent = '0';
+        timeEl.textContent = `${secsLeft}s`;
+        statusEl.innerHTML = 'Combo: <strong id="typerCombo">0</strong> &middot; Clear prompts to keep your streak alive.';
+        startBtn.textContent = 'Restart';
+        inputEl.disabled = false;
+        inputEl.value = '';
+        pickPrompt();
+        inputEl.focus();
+        playSfx(state, 640, 0.08, 'sine', 0.06);
+
+        timer = setInterval(() => {
+          secsLeft -= 1;
+          timeEl.textContent = `${secsLeft}s`;
+          updateMetrics();
+          if (secsLeft <= 0) finishRound();
+        }, 1000);
+      });
+
+      inputEl.addEventListener('input', () => {
+        if (!active) return;
+        const val = inputEl.value;
+        const idx = val.length - 1;
+        if (idx >= 0) {
+          totalTyped += 1;
+          if (val[idx] === currentTarget[idx]) {
+            correctChars += 1;
+            playSfx(state, 520 + Math.min(combo, 10) * 20, 0.03, 'sine', 0.03);
+          } else {
+            combo = 0;
+            playSfx(state, 210, 0.05, 'sawtooth', 0.03);
+          }
+        }
+        renderPrompt(val);
+        updateMetrics();
+        if (val === currentTarget) {
+          combo += 1;
+          const comboNode = document.getElementById('typerCombo');
+          if (comboNode) comboNode.textContent = String(combo);
+          playSfx(state, 740, 0.08, 'triangle', 0.06);
+          inputEl.value = '';
+          pickPrompt();
+        }
+      });
+
+      updateBest();
     }
 
     if (sb === 'reaction') {

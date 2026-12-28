@@ -2122,6 +2122,12 @@ html[data-theme="light"] .bm-chip {
    Responsive Breakpoints
    ========================================================== */
 @media (max-width: 1180px) {
+  .nav-pill {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: grid;
+  }
   .cards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2141,12 +2147,6 @@ html[data-theme="light"] .bm-chip {
 }
 
 @media (max-width: 980px) {
-  .nav-pill {
-    display: none;
-  }
-  .mobile-menu-btn {
-    display: grid;
-  }
   .hero-script {
     display: none;
   }
@@ -2864,6 +2864,267 @@ html[data-theme="light"] .calc-key.op {
   background: linear-gradient(135deg, #10b981, #00c853);
   border-color: transparent;
   color: #ffffff;
+}
+
+/* v4.3 Command Palette Trigger & Modal */
+.cmd-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-nav);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.cmd-trigger-btn:hover {
+  border-color: rgba(139, 92, 246, 0.65);
+  color: var(--text-primary);
+}
+
+.cmd-trigger-btn kbd,
+.cmd-footer kbd {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.66rem;
+  padding: 2px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-muted);
+}
+
+.cmd-palette-card {
+  max-width: 560px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.cmd-input-wrap input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.96rem;
+  font-family: var(--font-body);
+}
+
+.cmd-esc-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.cmd-results {
+  max-height: 330px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cmd-item:hover,
+.cmd-item.active {
+  background: rgba(139, 92, 246, 0.16);
+  border-color: rgba(139, 92, 246, 0.45);
+}
+
+.cmd-item-main strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.cmd-item-main span {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.cmd-item-kind {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #38bdf8;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.cmd-footer {
+  display: flex;
+  gap: 14px;
+  padding: 9px 16px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1380px) {
+  .header-inner {
+    gap: 12px;
+  }
+  .nav-item {
+    padding: 8px 11px;
+    gap: 5px;
+    font-size: 0.85rem;
+  }
+  .cmd-trigger-btn {
+    padding: 0 9px;
+    gap: 5px;
+  }
+  .cmd-trigger-btn span {
+    display: none;
+  }
+  .signin-btn {
+    padding: 9px 14px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 980px) {
+  .cmd-trigger-btn {
+    display: none;
+  }
+}
+
+/* Nova Notes Task Checklists */
+.note-checklist-panel {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-input);
+  padding: 12px;
+  min-height: 150px;
+}
+
+.cl-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cl-progress-track {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+
+.cl-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22d3ee, #8b5cf6);
+  transition: width 0.22s var(--ease);
+}
+
+.cl-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.cl-task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-strong);
+}
+
+.cl-task-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.cl-task-row input[type="checkbox"] {
+  accent-color: #10b981;
+  width: 15px;
+  height: 15px;
+}
+
+.cl-task-row.done span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Star Typer Arcade */
+.typer-prompt {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  min-height: 64px;
+  letter-spacing: 0.02em;
+  word-break: break-word;
+}
+
+.typer-input {
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.96rem;
+}
+
+.typer-ok {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.typer-bad {
+  color: #f43f5e;
+  background: rgba(244, 63, 94, 0.16);
+  border-radius: 3px;
+}
+
+.typer-cur {
+  border-bottom: 2px solid #38bdf8;
+  color: var(--text-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {

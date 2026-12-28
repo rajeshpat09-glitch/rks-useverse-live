@@ -344,6 +344,29 @@
       description: 'Match cosmic symbol pairs across Easy, Normal, and Pro grids. Track moves, timer, and personal best with optional Web Audio SFX.',
       tags: ['Puzzle', 'Memory', 'Arcade'],
       sandbox: 'memory'
+    },
+    {
+      id: 'star-typer',
+      title: 'Star Typer',
+      subtitle: 'Cosmic Speed Typing',
+      category: 'games',
+      rating: '4.9',
+      reviews: '140+',
+      badge: 'NEW',
+      badgeType: 'new',
+      accent: 'blue',
+      iconBox: 'icon-box-cyan',
+      icon: 'zap',
+      ctaLabel: 'Play Now',
+      ctaClass: 'cta-blue',
+      ctaIcon: 'play',
+      featured: true,
+      updated: true,
+      version: 'v1.0.0',
+      size: 'Web Native',
+      description: 'Test your typing velocity across cosmic words and dev phrases. Track real-time WPM, accuracy percentage, combo streaks, and SFX.',
+      tags: ['Typing', 'WPM', 'Arcade'],
+      sandbox: 'typer'
     }
   ];
 
@@ -440,6 +463,10 @@
     exportBackupBtn: document.getElementById('exportBackupBtn'),
     importBackupBtn: document.getElementById('importBackupBtn'),
     importBackupInput: document.getElementById('importBackupInput'),
+    cmdPaletteBtn: document.getElementById('cmdPaletteBtn'),
+    cmdPaletteModal: document.getElementById('cmdPaletteModal'),
+    cmdPaletteInput: document.getElementById('cmdPaletteInput'),
+    cmdPaletteList: document.getElementById('cmdPaletteList'),
     dashboardGreeting: document.getElementById('dashboardGreeting'),
     starfieldCanvas: document.getElementById('starfieldCanvas')
   };
@@ -816,7 +843,7 @@
         } catch { /* noop */ }
       }
     }
-    const anyOpen = [el.appModal, el.signInModal, el.communityModal, el.submitAppModal].some((m) => m && !m.hidden);
+    const anyOpen = [el.appModal, el.signInModal, el.communityModal, el.submitAppModal, el.cmdPaletteModal].some((m) => m && !m.hidden);
     if (!anyOpen) document.body.style.overflow = '';
   };
 
@@ -892,6 +919,7 @@
         password: 'pwRegenBtn',
         orbit: 'orbitStartBtn',
         memory: 'memResetBtn',
+        typer: 'typerStartBtn',
         codepad: 'codeRunBtn',
         chroma: 'chromaCopyBtn',
         synth: 'synthToggleBtn',
@@ -1275,7 +1303,7 @@
       });
     });
 
-    [el.appModal, el.signInModal, el.communityModal, el.submitAppModal].filter(Boolean).forEach((modal) => {
+    [el.appModal, el.signInModal, el.communityModal, el.submitAppModal, el.cmdPaletteModal].filter(Boolean).forEach((modal) => {
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal(modal);
       });
@@ -1283,8 +1311,19 @@
 
     // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (typeof openCommandPalette === 'function') {
+          if (el.cmdPaletteModal && !el.cmdPaletteModal.hidden) {
+            closeModal(el.cmdPaletteModal);
+          } else {
+            openCommandPalette();
+          }
+        }
+        return;
+      }
       if (e.key === 'Escape') {
-        [el.appModal, el.signInModal, el.communityModal, el.submitAppModal].filter(Boolean).forEach((m) => {
+        [el.appModal, el.signInModal, el.communityModal, el.submitAppModal, el.cmdPaletteModal].filter(Boolean).forEach((m) => {
           if (!m.hidden) closeModal(m);
         });
       }
@@ -1478,6 +1517,121 @@
     }
   };
 
+  let cmdSelected = 0;
+  let cmdFiltered = [];
+
+  const buildCommandItems = () => {
+    const items = [];
+    getCatalog().forEach((c) => {
+      items.push({
+        label: c.title,
+        desc: c.subtitle,
+        kind: c.category === 'webapps' ? 'Web' : c.category,
+        run: () => openAppModal(c.id)
+      });
+    });
+    const ptTabs = [
+      ['pw', 'Password Generator', 'Generate strong local passwords'],
+      ['json', 'JSON Formatter', 'Validate, prettify, or minify JSON'],
+      ['units', 'Unit Converter', 'Convert length, weight, and temperature'],
+      ['contrast', 'Contrast Checker', 'Check WCAG AAA/AA color contrast'],
+      ['qr', 'Offline QR Generator', 'Create pure-JS offline SVG QR codes'],
+      ['focus', 'Pomodoro Focus Timer', '25m focus / 5m break timer with ring'],
+      ['calc', 'Cosmic Calculator', 'Safe zero-eval scientific calculator'],
+      ['dev', 'Dev Encode / Hash', 'Base64, URL encode, SHA-256, Unix↔ISO'],
+      ['glass', 'CSS Glass Generator', 'Live glassmorphism & shadow snippet']
+    ];
+    ptTabs.forEach(([key, label, desc]) => {
+      items.push({
+        label,
+        desc: `Pro Tools → ${desc}`,
+        kind: 'Tool',
+        run: () => openAppModal('pro-tools-suite', key)
+      });
+    });
+    items.push(
+      { label: 'Personal Dashboard', desc: 'View favorites, recent launches, and stats', kind: 'View', run: () => setNavActive('dashboard') },
+      { label: 'Toggle Theme', desc: 'Switch between Cosmic Dark and Galactic Light', kind: 'Action', run: () => el.themeToggle && el.themeToggle.click() },
+      { label: 'Submit New App', desc: 'Publish a custom card to your catalog', kind: 'Action', run: () => el.submitAppModal && openModal(el.submitAppModal) },
+      { label: 'Export Backup JSON', desc: 'Download your workspace backup file', kind: 'Action', run: exportBackup }
+    );
+    return items;
+  };
+
+  const renderCommandList = () => {
+    if (!el.cmdPaletteList || !el.cmdPaletteInput) return;
+    const q = el.cmdPaletteInput.value.trim().toLowerCase();
+    const all = buildCommandItems();
+    cmdFiltered = q
+      ? all.filter((it) => `${it.label} ${it.desc} ${it.kind}`.toLowerCase().includes(q))
+      : all;
+    if (cmdSelected >= cmdFiltered.length) cmdSelected = 0;
+    el.cmdPaletteList.innerHTML = cmdFiltered.length
+      ? cmdFiltered.map((it, idx) => `
+          <button type="button" class="cmd-item ${idx === cmdSelected ? 'active' : ''}" data-cmd-idx="${idx}" role="option" aria-selected="${idx === cmdSelected}">
+            <div class="cmd-item-main">
+              <strong>${escapeHTML(it.label)}</strong>
+              <span>${escapeHTML(it.desc)}</span>
+            </div>
+            <span class="cmd-item-kind">${escapeHTML(it.kind)}</span>
+          </button>
+        `).join('')
+      : `<p class="dash-empty" style="padding:18px;text-align:center">No matching apps, tools, or actions.</p>`;
+  };
+
+  const runCommandAt = (idx) => {
+    const entry = cmdFiltered[idx];
+    if (!entry) return;
+    closeModal(el.cmdPaletteModal);
+    entry.run();
+  };
+
+  const openCommandPalette = () => {
+    if (!el.cmdPaletteModal || !el.cmdPaletteInput) return;
+    cmdSelected = 0;
+    el.cmdPaletteInput.value = '';
+    renderCommandList();
+    openModal(el.cmdPaletteModal);
+    setTimeout(() => el.cmdPaletteInput.focus(), 20);
+  };
+
+  const bindCommandPalette = () => {
+    if (el.cmdPaletteBtn) {
+      el.cmdPaletteBtn.addEventListener('click', openCommandPalette);
+    }
+    if (!el.cmdPaletteInput || !el.cmdPaletteList) return;
+    el.cmdPaletteInput.addEventListener('input', () => {
+      cmdSelected = 0;
+      renderCommandList();
+    });
+    el.cmdPaletteInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (cmdFiltered.length) {
+          cmdSelected = (cmdSelected + 1) % cmdFiltered.length;
+          renderCommandList();
+          const active = el.cmdPaletteList.querySelector('.cmd-item.active');
+          if (active) active.scrollIntoView({ block: 'nearest' });
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (cmdFiltered.length) {
+          cmdSelected = (cmdSelected - 1 + cmdFiltered.length) % cmdFiltered.length;
+          renderCommandList();
+          const active = el.cmdPaletteList.querySelector('.cmd-item.active');
+          if (active) active.scrollIntoView({ block: 'nearest' });
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        runCommandAt(cmdSelected);
+      }
+    });
+    el.cmdPaletteList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cmd-idx]');
+      if (btn) runCommandAt(Number(btn.dataset.cmdIdx));
+    });
+  };
+
   const init = () => {
     if (el.currentYear) el.currentYear.textContent = String(new Date().getFullYear());
     document.documentElement.setAttribute('data-theme', state.theme);
@@ -1486,6 +1640,7 @@
     renderTrending();
     bindEvents();
     bindBackupControls();
+    bindCommandPalette();
     initStarfield();
     initFirebaseSync();
     applyDeepLink();
