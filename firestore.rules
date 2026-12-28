@@ -163,7 +163,7 @@ service cloud.firestore {
         && isNonBlankString(data.subtitle, 36)
         && data.category in ['apps', 'games', 'tools', 'webapps']
         && data.badge in ['NEW', 'HOT', 'UPD']
-        && data.sandbox in ['web', 'notes', 'codepad', 'chroma', 'password', 'game', 'orbit', 'reaction', 'memory', 'typer', 'install', 'synth', 'vault', 'drive']
+        && data.sandbox in ['web', 'notes', 'codepad', 'chroma', 'password', 'game', 'orbit', 'reaction', 'memory', 'typer', 'budget', 'install', 'synth', 'vault', 'drive']
         && isNonBlankString(data.description, 220)
         && isValidIsoTimestamp(data.createdAt);
     }

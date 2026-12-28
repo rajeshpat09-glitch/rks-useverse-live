@@ -367,6 +367,29 @@
       description: 'Test your typing velocity across cosmic words and dev phrases. Track real-time WPM, accuracy percentage, combo streaks, and SFX.',
       tags: ['Typing', 'WPM', 'Arcade'],
       sandbox: 'typer'
+    },
+    {
+      id: 'family-budget',
+      title: 'RKS Family Budget',
+      subtitle: '100% Offline Android App',
+      category: 'apps',
+      rating: '5.0',
+      reviews: 'Android',
+      badge: 'HOT',
+      badgeType: 'hot',
+      accent: 'green',
+      iconBox: 'icon-box-cyan',
+      icon: 'shield',
+      ctaLabel: 'Get App',
+      ctaClass: 'cta-green',
+      ctaIcon: 'download',
+      featured: true,
+      updated: true,
+      version: 'v1.1',
+      size: '14.6 MB APK',
+      description: 'Private household expense, monthly budget, bill reminder, receipt photo, and savings tracker for Android — 100% offline with zero ads and zero internet permission.',
+      tags: ['Android', 'Offline', 'Finance'],
+      sandbox: 'budget'
     }
   ];
 
@@ -922,6 +945,7 @@
         orbit: 'orbitStartBtn',
         memory: 'memResetBtn',
         typer: 'typerStartBtn',
+        budget: 'openBudgetSiteBtn',
         codepad: 'codeRunBtn',
         chroma: 'chromaCopyBtn',
         synth: 'synthToggleBtn',

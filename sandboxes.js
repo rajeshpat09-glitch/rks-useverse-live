@@ -701,6 +701,29 @@
         </div>`;
     }
 
+    if (sb === 'budget') {
+      return `
+        <div class="sandbox-box">
+          <div class="sb-header">
+            <h4>RKS: Family Budget Book (Android)</h4>
+            <span class="sb-stats">v1.1 &middot; 14.6 MB &middot; Android 7.0+</span>
+          </div>
+          <div class="detail-tags" style="margin-bottom:10px">
+            <span class="detail-tag">100% Offline</span>
+            <span class="detail-tag">Zero Ads</span>
+            <span class="detail-tag">Biometric Lock</span>
+            <span class="detail-tag">CSV Backup</span>
+            <span class="detail-tag">Bill Reminders</span>
+            <span class="detail-tag">Home Widget</span>
+          </div>
+          <p class="sb-stats" style="margin-bottom:12px">Built by Rajesh Kumar — every expense, budget, income record, and receipt photo stays strictly on your phone with zero internet permission.</p>
+          <div class="sb-row" style="gap:8px">
+            <a class="sb-btn green" id="openBudgetSiteBtn" href="https://rajeshpat09-glitch.github.io/rks-family-budget/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Open Official Website &#8599;</a>
+            <a class="sb-btn ghost" id="dlBudgetApkBtn" href="https://github.com/rajeshpat09-glitch/rks-family-budget/releases/latest/download/RKS-Family-Budget-Book.apk" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Download APK (14.6 MB)</a>
+          </div>
+        </div>`;
+    }
+
     // Reaction tester ('reaction')
     return `
       <div class="sandbox-box">
@@ -2227,6 +2250,13 @@
       });
 
       updateBest();
+    }
+
+    if (sb === 'budget') {
+      const siteBtn = document.getElementById('openBudgetSiteBtn');
+      const apkBtn = document.getElementById('dlBudgetApkBtn');
+      if (siteBtn) siteBtn.addEventListener('click', () => logActivity(item, 'Visited Official Site'));
+      if (apkBtn) apkBtn.addEventListener('click', () => logActivity(item, 'Downloaded APK v1.1'));
     }
 
     if (sb === 'reaction') {
