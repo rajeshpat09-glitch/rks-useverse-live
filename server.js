@@ -35,7 +35,13 @@ const ALLOWED_STATIC = new Set([
   '/sw.js',
   '/robots.txt',
   '/sitemap.xml',
-  '/assets/hero-astronaut.jpg',
+  '/assets/hero-cosmos.jpg',
+  '/assets/hero-cosmos.webp',
+  '/assets/og-banner.jpg',
+  '/assets/rks-banner.jpg',
+  '/assets/rks-banner.webp',
+  '/assets/rks-logo-badge.png',
+  '/assets/rks-logo-badge.webp',
   '/assets/icon-192.png',
   '/assets/icon-512.png'
 ]);

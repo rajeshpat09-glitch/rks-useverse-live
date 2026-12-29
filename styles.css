@@ -383,13 +383,19 @@ html[data-theme="light"] .mobile-nav {
   overflow: hidden;
 }
 
+.hero-bg picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .hero-bg-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 28%;
-  transform: scale(1.02);
-  filter: saturate(1.18) contrast(1.06);
+  object-position: 68% 46%;
+  transform: scale(1.01);
+  filter: saturate(1.12) contrast(1.05);
 }
 
 .starfield-canvas {
@@ -1303,14 +1309,62 @@ html[data-theme="light"] .features-group {
   color: var(--text-muted);
 }
 
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  padding: 2px;
+  transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+html[data-theme="light"] .footer-logo-wrap {
+  background: linear-gradient(145deg, #0b112f 0%, #172152 100%);
+  padding: 4px 5px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 3px 10px rgba(15, 23, 62, 0.24);
+}
+
+.footer-logo-badge {
+  width: 33px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.25));
+}
+
 .footer-links {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 18px;
 }
 
 .footer-links a:hover {
   color: var(--cyan-400);
+}
+
+.app-showcase-banner-wrap {
+  display: block;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: rgba(5, 9, 32, 0.65);
+}
+
+.app-showcase-banner {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* ==========================================================
@@ -2206,9 +2260,9 @@ html[data-theme="light"] .bm-chip {
     padding: 34px 0 74px;
   }
   .hero-bg-img {
-    object-position: 72% 20%;
+    object-position: 74% 48%;
     transform: none;
-    opacity: 0.72;
+    opacity: 0.78;
   }
   .cards-grid {
     grid-template-columns: 1fr;

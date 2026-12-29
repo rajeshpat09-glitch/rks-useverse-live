@@ -10,11 +10,13 @@
   <meta property="og:title" content="RKS UseVerse — Explore • Launch • Create" />
   <meta property="og:description" content="Launch 15 interactive mini-apps, arcade games, 9-tab Pro Tools, Nova Notes checklists, Command Palette, and RKS Family Budget Book." />
   <meta property="og:url" content="https://rks-useverse.cloud.run/" />
-  <meta property="og:image" content="https://rks-useverse.cloud.run/assets/hero-astronaut.jpg" />
+  <meta property="og:image" content="https://rks-useverse.cloud.run/assets/og-banner.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="RKS UseVerse — Explore • Launch • Create" />
   <meta name="twitter:description" content="Launch 15 interactive mini-apps, arcade games, 9-tab Pro Tools, Nova Notes checklists, Command Palette, and RKS Family Budget Book." />
-  <meta name="twitter:image" content="https://rks-useverse.cloud.run/assets/hero-astronaut.jpg" />
+  <meta name="twitter:image" content="https://rks-useverse.cloud.run/assets/og-banner.jpg" />
   <title>RKS UseVerse — Explore • Launch • Create</title>
 
   <!-- Fonts -->
@@ -149,7 +151,10 @@
     <!-- Hero Section -->
     <section class="hero-section" id="homeSection">
       <div class="hero-bg" aria-hidden="true">
-        <img src="assets/hero-astronaut.jpg" alt="" class="hero-bg-img" />
+        <picture>
+          <source srcset="assets/hero-cosmos.webp" type="image/webp" />
+          <img src="assets/hero-cosmos.jpg" alt="" class="hero-bg-img" width="1344" height="756" decoding="async" fetchpriority="high" />
+        </picture>
         <canvas id="starfieldCanvas" class="starfield-canvas"></canvas>
         <div class="hero-overlay"></div>
         <div class="hero-bottom-fade"></div>
@@ -446,6 +451,13 @@
             </h2>
             <ol class="changelog-list">
               <li>
+                <span class="cl-ver">v4.7</span>
+                <div>
+                  <strong>New Cosmic Hero, Social Banner &amp; Brand Emblem</strong>
+                  <p>Refreshed the hero with a crisp, watermark-free Saturn &amp; Milky Way WebP backdrop (~90% smaller), added a 1200&times;630 Open Graph share banner, showcased the RKS UseVerse banner in the launcher modal, and placed the transparent rocket emblem in the footer.</p>
+                </div>
+              </li>
+              <li>
                 <span class="cl-ver">v4.6</span>
                 <div>
                   <strong>No Sign-In Required &amp; Instant Local Save</strong>
@@ -577,7 +589,13 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-brand">&copy; <span id="currentYear">2026</span> <strong>RKS UseVerse</strong> &middot; Explore &bull; Launch &bull; Create</p>
+      <p class="footer-brand">
+        <picture class="footer-logo-wrap">
+          <source srcset="assets/rks-logo-badge.webp" type="image/webp" />
+          <img src="assets/rks-logo-badge.png" alt="RKS UseVerse emblem" class="footer-logo-badge" width="33" height="34" loading="lazy" />
+        </picture>
+        <span>&copy; <span id="currentYear">2026</span> <strong>RKS UseVerse</strong> &middot; Explore &bull; Launch &bull; Create</span>
+      </p>
       <div class="footer-links">
         <a href="#apps" data-footer-nav="apps">Apps</a>
         <a href="#games" data-footer-nav="games">Games</a>

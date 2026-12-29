@@ -244,8 +244,15 @@
     if (sb === 'install') {
       const done = state.installed.includes(item.id);
       const quickItems = catalog.filter((c) => c.id !== item.id && (state.favorites.includes(c.id) || c.featured)).slice(0, 4);
+      const bannerHtml = item.id === 'useverse-app'
+        ? `<picture class="app-showcase-banner-wrap">
+             <source srcset="assets/rks-banner.webp" type="image/webp" />
+             <img src="assets/rks-banner.jpg" alt="RKS UseVerse cosmic banner" class="app-showcase-banner" width="1024" height="576" />
+           </picture>`
+        : '';
       return `
         <div class="sandbox-box">
+          ${bannerHtml}
           <div class="sb-header">
             <h4>${done ? 'Installed & Ready' : 'Quick Launcher Installer'}</h4>
             <span class="sb-stats">${done ? 'Verified ✓' : escapeHTML(item.size)}</span>
