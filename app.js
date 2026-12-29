@@ -385,7 +385,7 @@
       ctaIcon: 'download',
       featured: true,
       updated: true,
-      version: 'v1.2',
+      version: 'v1.2.1',
       size: '14.8 MB APK',
       description: 'Private household expense, monthly budget, bill reminder, receipt photo, and savings tracker for Android — 100% offline with zero ads and zero internet permission.',
       tags: ['Android', 'Offline', 'Finance'],
