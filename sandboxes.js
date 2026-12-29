@@ -709,7 +709,7 @@
     }
 
     if (sb === 'budget') {
-      const sha = 'b1d4220beb31f7de89ca0d1abde86c1e5ec73fff71c4b405a7524f8a02df30fb';
+      const sha = 'c26766d42b3caee99375c4c5a15d4fb3a1048667feedb45199b1fc53240906d5';
       return `
         <div class="sandbox-box fb-showcase">
           <picture class="fb-banner-wrap">
@@ -718,7 +718,7 @@
           </picture>
           <div class="sb-header" style="margin-bottom:10px">
             <h4>RKS: Family Budget Book (Android)</h4>
-            <span class="sb-stats">v1.2.1 APK &middot; 14.8 MB &middot; Android 7.0+</span>
+            <span class="sb-stats">v1.2.2 APK &middot; 14.8 MB &middot; Android 7.0+</span>
           </div>
           <div class="fb-showcase-grid">
             <div class="fb-phone-col">
@@ -749,7 +749,7 @@
                 <span class="detail-tag">Bill Reminders</span>
                 <span class="detail-tag">Home Widget</span>
               </div>
-              <p class="fb-version-note verified">Verified <strong>v1.2.1</strong> (<code>versionCode 4</code>) &mdash; <em>Vegetables</em> label fix, Full ZIP Backup, Payment Proof photos &amp; safe in-place upgrade.</p>
+              <p class="fb-version-note verified">Verified <strong>v1.2.2</strong> (<code>versionCode 5</code>) &mdash; clean English labels (Vegetables, Milk / Dairy, Groceries, Electricity), Full ZIP Backup &amp; safe upgrade.</p>
               <div class="fb-sha-box">
                 <div class="fb-sha-head">
                   <span>APK SHA-256 Checksum</span>
@@ -2401,7 +2401,7 @@
       const apkBtn = document.getElementById('dlBudgetApkBtn');
       const privacyBtn = document.getElementById('openBudgetPrivacyBtn');
       if (siteBtn) siteBtn.addEventListener('click', () => logActivity(item, 'Visited Official Site'));
-      if (apkBtn) apkBtn.addEventListener('click', () => logActivity(item, 'Downloaded APK v1.2.1'));
+      if (apkBtn) apkBtn.addEventListener('click', () => logActivity(item, 'Downloaded APK v1.2.2'));
       if (privacyBtn) privacyBtn.addEventListener('click', () => logActivity(item, 'Viewed Privacy Policy'));
     }
 
