@@ -709,7 +709,7 @@
     }
 
     if (sb === 'budget') {
-      const sha = '5255f593a54fc476a1347c9f1023c0cd68c55cea2fb15ae98cad350d6ce43a6b';
+      const sha = 'ed16d4d23d3ef35fbc9cc2cb578e37ae50c28955a727398ed1d19fe659e3aefb';
       return `
         <div class="sandbox-box fb-showcase">
           <picture class="fb-banner-wrap">
@@ -718,7 +718,7 @@
           </picture>
           <div class="sb-header" style="margin-bottom:10px">
             <h4>RKS: Family Budget Book (Android)</h4>
-            <span class="sb-stats">v1.3 APK &middot; 3.7 MB &middot; Android 7.0+</span>
+            <span class="sb-stats">v1.3.1 APK &middot; 3.4 MB &middot; Android 7.0+</span>
           </div>
           <div class="fb-showcase-grid">
             <div class="fb-phone-col">
@@ -744,12 +744,12 @@
                 <span class="detail-tag fb-tag-ok">No INTERNET Perm</span>
                 <span class="detail-tag fb-tag-ok">Zero Ads</span>
                 <span class="detail-tag fb-tag-ok">RSA-2048 Signed</span>
-                <span class="detail-tag">3.7 MB Shrunk</span>
+                <span class="detail-tag">3.4 MB Shrunk</span>
                 <span class="detail-tag">SHA-256 Lock</span>
                 <span class="detail-tag">ZIP &amp; CSV Backup</span>
                 <span class="detail-tag">Bill Reminders</span>
               </div>
-              <p class="fb-version-note verified">Verified <strong>v1.3</strong> (<code>versionCode 6</code>) &mdash; <strong>75% smaller (3.7 MB)</strong>, PBKDF2-SHA256 App Lock, clean English labels &amp; safe in-place upgrade.</p>
+              <p class="fb-version-note verified">Verified <strong>v1.3.1</strong> (<code>versionCode 7</code>) &mdash; <strong>77% smaller (3.4 MB)</strong>, new logo &amp; adaptive icon fix, PBKDF2-SHA256 Lock &amp; safe upgrade.</p>
               <div class="fb-sha-box">
                 <div class="fb-sha-head">
                   <span>APK SHA-256 Checksum</span>
@@ -768,7 +768,7 @@
             </div>
           </div>
           <div class="sb-row fb-cta-row">
-            <a class="sb-btn green" id="dlBudgetApkBtn" href="https://rajeshpat09-glitch.github.io/rks-family-budget/downloads/RKS-Family-Budget-Book.apk" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Download APK (3.7 MB)</a>
+            <a class="sb-btn green" id="dlBudgetApkBtn" href="https://rajeshpat09-glitch.github.io/rks-family-budget/downloads/RKS-Family-Budget-Book.apk" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Download APK (3.4 MB)</a>
             <a class="sb-btn ghost" id="openBudgetSiteBtn" href="https://rajeshpat09-glitch.github.io/rks-family-budget/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Official Website &#8599;</a>
             <a class="sb-btn ghost" id="openBudgetPrivacyBtn" href="https://rajeshpat09-glitch.github.io/rks-family-budget/privacy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Privacy Policy &#8599;</a>
           </div>
@@ -2401,7 +2401,7 @@
       const apkBtn = document.getElementById('dlBudgetApkBtn');
       const privacyBtn = document.getElementById('openBudgetPrivacyBtn');
       if (siteBtn) siteBtn.addEventListener('click', () => logActivity(item, 'Visited Official Site'));
-      if (apkBtn) apkBtn.addEventListener('click', () => logActivity(item, 'Downloaded APK v1.3'));
+      if (apkBtn) apkBtn.addEventListener('click', () => logActivity(item, 'Downloaded APK v1.3.1'));
       if (privacyBtn) privacyBtn.addEventListener('click', () => logActivity(item, 'Viewed Privacy Policy'));
     }
 
