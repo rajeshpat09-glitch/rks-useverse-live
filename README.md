@@ -1,10 +1,10 @@
-# RKS UseVerse (v4.7)
+# RKS UseVerse (v4.8)
 
 ![RKS UseVerse Hero Banner](assets/rks-banner.jpg)
 
 [![Live on Cloud Run](https://img.shields.io/badge/Cloud%20Run-Live-6d28d9?style=flat-square&logo=googlecloud)](https://rks-useverse.cloud.run)
 [![Live on GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-0ea5e9?style=flat-square&logo=github)](https://rajeshpat09-glitch.github.io/rks-useverse-live/)
-[![Release v4.7](https://img.shields.io/badge/version-v4.7-10b981?style=flat-square)](https://github.com/rajeshpat09-glitch/rks-useverse-live/releases)
+[![Release v4.8](https://img.shields.io/badge/version-v4.8-10b981?style=flat-square)](https://github.com/rajeshpat09-glitch/rks-useverse-live/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](LICENSE)
 
 A cosmic, responsive hub featuring **15 interactive experiences & apps**, a **9-tab Pro Tools Multi-Suite**, **Command Palette (`Ctrl+K` / `Cmd+K`)**, **Nova Notes** with folders & interactive task checklists, **no sign-in required**, instant `localStorage` persistence, JSON backup/restore, and offline-first **PWA** support — built with zero npm runtime dependencies.

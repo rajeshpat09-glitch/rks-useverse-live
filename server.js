@@ -42,6 +42,16 @@ const ALLOWED_STATIC = new Set([
   '/assets/rks-banner.webp',
   '/assets/rks-logo-badge.png',
   '/assets/rks-logo-badge.webp',
+  '/assets/fb-feature.png',
+  '/assets/fb-feature.webp',
+  '/assets/fb-home.jpg',
+  '/assets/fb-home.webp',
+  '/assets/fb-trends.jpg',
+  '/assets/fb-trends.webp',
+  '/assets/fb-history.jpg',
+  '/assets/fb-history.webp',
+  '/assets/fb-backup.jpg',
+  '/assets/fb-backup.webp',
   '/assets/icon-192.png',
   '/assets/icon-512.png'
 ]);

@@ -3181,6 +3181,193 @@ html[data-theme="light"] .calc-key.op {
   color: var(--text-primary);
 }
 
+/* ==========================================================
+   RKS: Family Budget Book Showcase (v4.8)
+   ========================================================== */
+.fb-banner-wrap {
+  display: block;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #0b143b;
+}
+
+.fb-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.fb-showcase-grid {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.fb-phone-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.fb-phone-frame {
+  width: 100%;
+  max-width: 158px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(148, 163, 184, 0.35);
+  background: #0b1126;
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.38);
+}
+
+.fb-phone-frame picture {
+  display: block;
+}
+
+.fb-screen-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.fb-screen-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  width: 100%;
+}
+
+.fb-tab-btn {
+  padding: 5px 6px;
+  font-size: 0.74rem;
+  justify-content: center;
+}
+
+.fb-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fb-screen-caption strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.fb-screen-caption p {
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.fb-tag-ok {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+}
+
+html[data-theme="light"] .fb-tag-ok {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.fb-version-note {
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px dashed rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.fb-version-note code {
+  font-size: 0.72rem;
+}
+
+.fb-sha-box {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+}
+
+.fb-sha-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.fb-copy-btn {
+  padding: 3px 8px;
+  font-size: 0.7rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.fb-sha-val {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+.fb-install-tip {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 7px 10px;
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.fb-install-tip summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fb-install-tip ol {
+  margin: 6px 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fb-cta-row {
+  margin-top: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 580px) {
+  .fb-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+  .fb-phone-frame {
+    max-width: 170px;
+  }
+  .fb-screen-tabs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

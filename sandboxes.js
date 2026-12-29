@@ -709,24 +709,68 @@
     }
 
     if (sb === 'budget') {
+      const sha = 'c6ae6e43a19af082174cf9c6605a80b32f1a64b885590d56930aadffd7c093e4';
       return `
-        <div class="sandbox-box">
-          <div class="sb-header">
+        <div class="sandbox-box fb-showcase">
+          <picture class="fb-banner-wrap">
+            <source srcset="assets/fb-feature.webp" type="image/webp" />
+            <img src="assets/fb-feature.png" alt="RKS: Family Budget Book feature banner" class="fb-banner-img" width="1024" height="500" />
+          </picture>
+          <div class="sb-header" style="margin-bottom:10px">
             <h4>RKS: Family Budget Book (Android)</h4>
-            <span class="sb-stats">v1.1 &middot; 14.6 MB &middot; Android 7.0+</span>
+            <span class="sb-stats">v1.0 APK &middot; 14.6 MB &middot; Android 7.0+</span>
           </div>
-          <div class="detail-tags" style="margin-bottom:10px">
-            <span class="detail-tag">100% Offline</span>
-            <span class="detail-tag">Zero Ads</span>
-            <span class="detail-tag">Biometric Lock</span>
-            <span class="detail-tag">CSV Backup</span>
-            <span class="detail-tag">Bill Reminders</span>
-            <span class="detail-tag">Home Widget</span>
+          <div class="fb-showcase-grid">
+            <div class="fb-phone-col">
+              <div class="fb-phone-frame">
+                <picture id="fbScreenPic">
+                  <source id="fbScreenWebp" srcset="assets/fb-home.webp" type="image/webp" />
+                  <img id="fbScreenImg" src="assets/fb-home.jpg" alt="RKS Family Budget Book Home screen" class="fb-screen-img" width="720" height="1493" />
+                </picture>
+              </div>
+              <div class="fb-screen-tabs" role="tablist" aria-label="App screenshots">
+                <button type="button" class="sb-btn ghost active fb-tab-btn" data-fb-screen="home" role="tab" aria-selected="true">Home</button>
+                <button type="button" class="sb-btn ghost fb-tab-btn" data-fb-screen="trends" role="tab" aria-selected="false">Trends</button>
+                <button type="button" class="sb-btn ghost fb-tab-btn" data-fb-screen="history" role="tab" aria-selected="false">History</button>
+                <button type="button" class="sb-btn ghost fb-tab-btn" data-fb-screen="backup" role="tab" aria-selected="false">Backup</button>
+              </div>
+            </div>
+            <div class="fb-info-col">
+              <div class="fb-screen-caption">
+                <strong id="fbScreenTitle">Monthly Home Dashboard</strong>
+                <p id="fbScreenDesc">Budget progress bars, kitchen/home/savings cards, and quick-add expense buttons — all offline on your phone.</p>
+              </div>
+              <div class="detail-tags">
+                <span class="detail-tag fb-tag-ok">No INTERNET Perm</span>
+                <span class="detail-tag fb-tag-ok">Zero Ads</span>
+                <span class="detail-tag fb-tag-ok">RSA-2048 Signed</span>
+                <span class="detail-tag">Biometric Lock</span>
+                <span class="detail-tag">CSV Backup</span>
+                <span class="detail-tag">Bill Reminders</span>
+                <span class="detail-tag">Home Widget</span>
+              </div>
+              <p class="fb-version-note">Note: Latest release currently installs <strong>v1.0</strong> (<code>versionCode 1</code>) while the rebuilt <code>v1.1</code> APK is pending.</p>
+              <div class="fb-sha-box">
+                <div class="fb-sha-head">
+                  <span>APK SHA-256 Checksum</span>
+                  <button type="button" class="sb-btn ghost fb-copy-btn" id="copyBudgetShaBtn">Copy Hash</button>
+                </div>
+                <code class="fb-sha-val" id="budgetShaVal">${sha}</code>
+              </div>
+              <details class="fb-install-tip">
+                <summary>How to install the APK on Android</summary>
+                <ol>
+                  <li>Tap <strong>Download APK</strong> below and open the file when complete.</li>
+                  <li>Allow <em>Install unknown apps</em> for your browser if Android asks.</li>
+                  <li>Optional: verify the SHA-256 checksum matches before installing.</li>
+                </ol>
+              </details>
+            </div>
           </div>
-          <p class="sb-stats" style="margin-bottom:12px">Built by Rajesh Kumar — every expense, budget, income record, and receipt photo stays strictly on your phone with zero internet permission.</p>
-          <div class="sb-row" style="gap:8px">
-            <a class="sb-btn green" id="openBudgetSiteBtn" href="https://rajeshpat09-glitch.github.io/rks-family-budget/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Open Official Website &#8599;</a>
-            <a class="sb-btn ghost" id="dlBudgetApkBtn" href="https://github.com/rajeshpat09-glitch/rks-family-budget/releases/latest/download/RKS-Family-Budget-Book.apk" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Download APK (14.6 MB)</a>
+          <div class="sb-row fb-cta-row">
+            <a class="sb-btn green" id="dlBudgetApkBtn" href="https://github.com/rajeshpat09-glitch/rks-family-budget/releases/latest/download/RKS-Family-Budget-Book.apk" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Download APK (14.6 MB)</a>
+            <a class="sb-btn ghost" id="openBudgetSiteBtn" href="https://rajeshpat09-glitch.github.io/rks-family-budget/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Official Website &#8599;</a>
+            <a class="sb-btn ghost" id="openBudgetPrivacyBtn" href="https://rajeshpat09-glitch.github.io/rks-family-budget/privacy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Privacy Policy &#8599;</a>
           </div>
         </div>`;
     }
@@ -2260,10 +2304,105 @@
     }
 
     if (sb === 'budget') {
+      const SCREENS = {
+        home: {
+          title: 'Monthly Home Dashboard',
+          desc: 'Budget progress bars, kitchen/home/savings cards, and quick-add expense buttons — all offline on your phone.',
+          webp: 'assets/fb-home.webp',
+          jpg: 'assets/fb-home.jpg',
+          alt: 'RKS Family Budget Book Home screen',
+          h: 1493
+        },
+        trends: {
+          title: '6-Month & 1-Year Trends',
+          desc: 'Visual charts comparing monthly spending, savings milestones, and category breakdowns at a glance.',
+          webp: 'assets/fb-trends.webp',
+          jpg: 'assets/fb-trends.jpg',
+          alt: 'RKS Family Budget Book Trends screen',
+          h: 1499
+        },
+        history: {
+          title: 'Searchable Expense History',
+          desc: 'Filter records by month or category, attach receipt photos, and edit household entries anytime offline.',
+          webp: 'assets/fb-history.webp',
+          jpg: 'assets/fb-history.jpg',
+          alt: 'RKS Family Budget Book History screen',
+          h: 1493
+        },
+        backup: {
+          title: 'CSV Backup & Restore',
+          desc: 'Export or restore your full family ledger locally with monthly backup reminders and zero cloud uploads.',
+          webp: 'assets/fb-backup.webp',
+          jpg: 'assets/fb-backup.jpg',
+          alt: 'RKS Family Budget Book Backup screen',
+          h: 1480
+        }
+      };
+
+      const webpEl = document.getElementById('fbScreenWebp');
+      const imgEl = document.getElementById('fbScreenImg');
+      const titleEl = document.getElementById('fbScreenTitle');
+      const descEl = document.getElementById('fbScreenDesc');
+      const tabBtns = document.querySelectorAll('[data-fb-screen]');
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const data = SCREENS[btn.dataset.fbScreen];
+          if (!data) return;
+          if (webpEl) webpEl.srcset = data.webp;
+          if (imgEl) {
+            imgEl.src = data.jpg;
+            imgEl.alt = data.alt;
+            imgEl.height = data.h;
+          }
+          if (titleEl) titleEl.textContent = data.title;
+          if (descEl) descEl.textContent = data.desc;
+          tabBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+        });
+      });
+
+      const copyBtn = document.getElementById('copyBudgetShaBtn');
+      const shaEl = document.getElementById('budgetShaVal');
+      if (copyBtn && shaEl) {
+        copyBtn.addEventListener('click', async () => {
+          const hash = shaEl.textContent.trim();
+          let copied = false;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(hash);
+              copied = true;
+            }
+          } catch (_) {}
+          if (!copied) {
+            const ta = document.createElement('textarea');
+            ta.value = hash;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { copied = document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(ta);
+          }
+          if (copied) {
+            copyBtn.textContent = 'Copied ✓';
+            showToast('SHA-256 checksum copied to clipboard.');
+            setTimeout(() => { copyBtn.textContent = 'Copy Hash'; }, 1600);
+          } else {
+            showToast('Select and copy the SHA-256 hash manually.');
+          }
+        });
+      }
+
       const siteBtn = document.getElementById('openBudgetSiteBtn');
       const apkBtn = document.getElementById('dlBudgetApkBtn');
+      const privacyBtn = document.getElementById('openBudgetPrivacyBtn');
       if (siteBtn) siteBtn.addEventListener('click', () => logActivity(item, 'Visited Official Site'));
-      if (apkBtn) apkBtn.addEventListener('click', () => logActivity(item, 'Downloaded APK v1.1'));
+      if (apkBtn) apkBtn.addEventListener('click', () => logActivity(item, 'Downloaded APK v1.0'));
+      if (privacyBtn) privacyBtn.addEventListener('click', () => logActivity(item, 'Viewed Privacy Policy'));
     }
 
     if (sb === 'reaction') {

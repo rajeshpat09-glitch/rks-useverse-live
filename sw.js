@@ -1,5 +1,5 @@
 /* RKS UseVerse Service Worker — Offline-First App Shell */
-const CACHE_NAME = 'rks-useverse-v21';
+const CACHE_NAME = 'rks-useverse-v22';
 const ASSETS = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const ASSETS = [
   './assets/hero-cosmos.jpg',
   './assets/rks-banner.webp',
   './assets/rks-logo-badge.webp',
+  './assets/fb-feature.webp',
   './assets/icon-192.png',
   './assets/icon-512.png'
 ];
