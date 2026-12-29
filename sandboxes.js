@@ -709,7 +709,7 @@
     }
 
     if (sb === 'budget') {
-      const sha = 'ed16d4d23d3ef35fbc9cc2cb578e37ae50c28955a727398ed1d19fe659e3aefb';
+      const sha = '4bdf9c66276d5a4af3e560b2defb7168030769902fec555ad2022fcd99854cce';
       return `
         <div class="sandbox-box fb-showcase">
           <picture class="fb-banner-wrap">
@@ -718,7 +718,7 @@
           </picture>
           <div class="sb-header" style="margin-bottom:10px">
             <h4>RKS: Family Budget Book (Android)</h4>
-            <span class="sb-stats">v1.3.1 APK &middot; 3.4 MB &middot; Android 7.0+</span>
+            <span class="sb-stats">v1.4 APK &middot; 3.4 MB &middot; Android 7.0+</span>
           </div>
           <div class="fb-showcase-grid">
             <div class="fb-phone-col">
@@ -745,11 +745,11 @@
                 <span class="detail-tag fb-tag-ok">Zero Ads</span>
                 <span class="detail-tag fb-tag-ok">RSA-2048 Signed</span>
                 <span class="detail-tag">3.4 MB Shrunk</span>
-                <span class="detail-tag">SHA-256 Lock</span>
+                <span class="detail-tag">FY Apr&ndash;Mar View</span>
+                <span class="detail-tag">Photo Compression</span>
                 <span class="detail-tag">ZIP &amp; CSV Backup</span>
-                <span class="detail-tag">Bill Reminders</span>
               </div>
-              <p class="fb-version-note verified">Verified <strong>v1.3.1</strong> (<code>versionCode 7</code>) &mdash; <strong>77% smaller (3.4 MB)</strong>, new logo &amp; adaptive icon fix, PBKDF2-SHA256 Lock &amp; safe upgrade.</p>
+              <p class="fb-version-note verified">Verified <strong>v1.4</strong> (<code>versionCode 8</code>) &mdash; <strong>Financial Year (Apr&ndash;Mar) &amp; Calendar Year overview</strong>, tighter 1280px photo compression, live storage usage, and safe in-place upgrade.</p>
               <div class="fb-sha-box">
                 <div class="fb-sha-head">
                   <span>APK SHA-256 Checksum</span>
@@ -2401,7 +2401,7 @@
       const apkBtn = document.getElementById('dlBudgetApkBtn');
       const privacyBtn = document.getElementById('openBudgetPrivacyBtn');
       if (siteBtn) siteBtn.addEventListener('click', () => logActivity(item, 'Visited Official Site'));
-      if (apkBtn) apkBtn.addEventListener('click', () => logActivity(item, 'Downloaded APK v1.3.1'));
+      if (apkBtn) apkBtn.addEventListener('click', () => logActivity(item, 'Downloaded APK v1.4'));
       if (privacyBtn) privacyBtn.addEventListener('click', () => logActivity(item, 'Viewed Privacy Policy'));
     }
 
