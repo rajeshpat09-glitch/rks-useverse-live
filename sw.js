@@ -1,5 +1,5 @@
 /* RKS UseVerse Service Worker — Offline-First App Shell */
-const CACHE_NAME = 'rks-useverse-v24';
+const CACHE_NAME = 'rks-useverse-v25';
 const ASSETS = [
   './',
   './index.html',
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('/firebase-applet-config.json') || url.pathname.endsWith('/healthz')) return;
+  if (url.pathname.endsWith('/healthz')) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {

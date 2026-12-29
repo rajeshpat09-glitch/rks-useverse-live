@@ -341,7 +341,7 @@
           </div>
 
           <div data-pt-panel="json" hidden>
-            <textarea id="jsonInput" class="sb-textarea" style="min-height:92px" placeholder='{"name":"RKS UseVerse","tools":7}'>{"name":"RKS UseVerse","version":"4.1","offline":true}</textarea>
+            <textarea id="jsonInput" class="sb-textarea" style="min-height:92px" placeholder='{"name":"RKS UseVerse","tools":9}'>{"name":"RKS UseVerse","version":"4.9.1","offline":true}</textarea>
             <div class="sb-row" style="justify-content:space-between;margin-top:8px">
               <span id="jsonStatus" class="sb-stats">Ready to validate</span>
               <div class="sb-row">
@@ -438,7 +438,7 @@
           </div>
 
           <div data-pt-panel="dev" hidden>
-            <textarea id="devInput" class="sb-textarea" style="min-height:66px" placeholder="Text, Base64, URL, Unix timestamp (e.g. 1766900000), or ISO date">RKS UseVerse v4.2</textarea>
+            <textarea id="devInput" class="sb-textarea" style="min-height:66px" placeholder="Text, Base64, URL, Unix timestamp (e.g. 1766900000), or ISO date">RKS UseVerse v4.9.1</textarea>
             <div class="dev-btn-row" id="devActions">
               <button type="button" class="sb-btn ghost" data-dev="b64e">B64 Enc</button>
               <button type="button" class="sb-btn ghost" data-dev="b64d">B64 Dec</button>
@@ -1960,7 +1960,7 @@
         const file = sessionFiles.get(meta.name);
         preview.hidden = false;
         if (meta.demo) {
-          preview.textContent = 'RKS UseVerse v3.2.0 — All 12 interactive mini-apps ready offline.';
+          preview.textContent = 'RKS UseVerse v4.9.1 — All 15 interactive apps, games & tools ready offline.';
         } else if (file && file.type.startsWith('image/')) {
           const url = URL.createObjectURL(file);
           preview.innerHTML = `<img src="${url}" alt="${escapeHTML(meta.name)}" />`;
