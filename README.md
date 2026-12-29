@@ -1,13 +1,13 @@
-# RKS UseVerse (v4.5)
+# RKS UseVerse (v4.6)
 
 ![RKS UseVerse Hero Banner](assets/hero-astronaut.jpg)
 
 [![Live on Cloud Run](https://img.shields.io/badge/Cloud%20Run-Live-6d28d9?style=flat-square&logo=googlecloud)](https://rks-useverse.cloud.run)
 [![Live on GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-0ea5e9?style=flat-square&logo=github)](https://rajeshpat09-glitch.github.io/rks-useverse-live/)
-[![Release v4.5](https://img.shields.io/badge/version-v4.5-10b981?style=flat-square)](https://github.com/rajeshpat09-glitch/rks-useverse-live/releases)
+[![Release v4.6](https://img.shields.io/badge/version-v4.6-10b981?style=flat-square)](https://github.com/rajeshpat09-glitch/rks-useverse-live/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](LICENSE)
 
-A cosmic, responsive hub featuring **15 interactive experiences & apps**, a **9-tab Pro Tools Multi-Suite**, **Command Palette (`Ctrl+K` / `Cmd+K`)**, **Nova Notes** with folders & interactive task checklists, **Google Sign-In + Firestore Enterprise** cloud sync, JSON backup/restore, and offline-first **PWA** support — built with zero npm runtime dependencies.
+A cosmic, responsive hub featuring **15 interactive experiences & apps**, a **9-tab Pro Tools Multi-Suite**, **Command Palette (`Ctrl+K` / `Cmd+K`)**, **Nova Notes** with folders & interactive task checklists, **no sign-in required**, instant `localStorage` persistence, JSON backup/restore, and offline-first **PWA** support — built with zero npm runtime dependencies.
 
 ## Live Deployments
 - **Google Cloud (Custom URL):** https://rks-useverse.cloud.run
@@ -16,7 +16,8 @@ A cosmic, responsive hub featuring **15 interactive experiences & apps**, a **9-
 - **Source Code:** https://github.com/rajeshpat09-glitch/rks-useverse-live
 - **Companion Android App:** [RKS: Family Budget Book](https://rajeshpat09-glitch.github.io/rks-family-budget/)
 
-Both hosts share the same Firebase project (`fiery-rope-14flp`, Firestore Enterprise DB `rks-useverse-db`), so favorites, notes, bookmarks, custom apps, and high scores sync automatically when you sign in with Google.
+## Zero Sign-In & Local-First Privacy
+Everything — favorites, custom submitted apps, notes, task checklists, bookmarks, gradients, high scores, and theme preference — saves automatically inside your browser via `localStorage` with **no account or sign-in required**. Use **Dashboard → Export JSON / Import JSON** anytime to back up or move your workspace across devices.
 
 ## Deep Links
 Share any tool or game directly:
@@ -31,7 +32,7 @@ Share any tool or game directly:
 ## What's Inside (15 Experiences)
 | Category | Item | Highlights |
 | --- | --- | --- |
-| Apps | **RKS Family Budget** *(NEW)* | Showcase & direct APK download for our 100% offline Android finance app |
+| Apps | **RKS Family Budget** | Showcase & direct APK download for our 100% offline Android finance app |
 | Apps | **RKS UseVerse App** | App installer simulator & quick jump hub |
 | Apps | **Nova Notes** | Markdown Edit/Preview, `.md` export, `Ideas`/`Tasks`/`Code` folders, **interactive task checklist & progress bar** |
 | Apps | **VaultGuard Mini** | Local Base64-obfuscated demo locker |
@@ -56,15 +57,7 @@ Share any tool or game directly:
 ```bash
 npm start
 ```
-Then open `http://localhost:8080` *(use `localhost`, not `127.0.0.1`, for Google Sign-In)*.
-
-## Project Structure
-- `index.html`, `styles.css`, `app.js` — Main app shell, Cosmic Dark / Galactic Light themes, Command Palette, Backup/Restore, Deep Links, Firebase sync
-- `sandboxes.js`, `qr.js` — All 14 interactive mini-apps/games + pure-JS offline QR generator
-- `firebase-client.js`, `firebase-applet-config.json`, `firebase-blueprint.json`, `firestore.rules` — Firebase Auth, Firestore Enterprise client, and audited security rules
-- `server.js`, `package.json` — Zero-dependency Node.js server for Cloud Run with strict static allowlist
-- `manifest.json`, `sw.js`, `assets/` — Offline-first PWA app shell and supersampled icons
-- `robots.txt`, `sitemap.xml`, `.nojekyll`, `LICENSE` — SEO crawler files, GitHub Pages config, and MIT License
+Then open `http://localhost:8080`.
 
 ## License
 Released under the [MIT License](LICENSE).

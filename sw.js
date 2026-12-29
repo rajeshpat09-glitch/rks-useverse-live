@@ -1,5 +1,5 @@
 /* RKS UseVerse Service Worker — Offline-First App Shell */
-const CACHE_NAME = 'rks-useverse-v18';
+const CACHE_NAME = 'rks-useverse-v19';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,6 @@ const ASSETS = [
   './qr.js',
   './sandboxes.js',
   './app.js',
-  './firebase-client.js',
   './manifest.json',
   './assets/hero-astronaut.jpg',
   './assets/icon-192.png',

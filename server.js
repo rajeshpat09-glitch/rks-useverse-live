@@ -31,8 +31,6 @@ const ALLOWED_STATIC = new Set([
   '/app.js',
   '/qr.js',
   '/sandboxes.js',
-  '/firebase-client.js',
-  '/firebase-applet-config.json',
   '/manifest.json',
   '/sw.js',
   '/robots.txt',

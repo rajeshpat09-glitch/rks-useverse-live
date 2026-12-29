@@ -393,7 +393,8 @@
     }
   ];
 
-  /* ---------- App State (Synced to Firestore when Signed In) ---------- */
+  /* ---------- App State (Saved Locally in Browser via localStorage) ---------- */
+  const STORAGE_KEY = 'rks_useverse_state_v1';
   const createDefaultState = () => ({
     theme: 'dark',
     favorites: [],
@@ -406,8 +407,8 @@
     memBest: {},
     typerBest: {},
     sfxMuted: false,
-    user: null,
     customItems: [],
+    communitySignups: [],
     bookmarks: [
       { title: 'MDN Web Docs', url: 'https://developer.mozilla.org' },
       { title: 'GitHub', url: 'https://github.com' },
@@ -421,25 +422,66 @@
   let searchQuery = '';
   let showAllItems = false;
   let activeSandboxCleanup = null;
-  let saveTimer = null;
 
   const saveState = () => {
-    if (!window.RksFirebase || !window.RksFirebase.getCurrentUser()) return;
-    if (saveTimer) clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => {
-      saveTimer = null;
-      window.RksFirebase.saveUserState(state).catch((err) => {
-        console.error('Failed to sync workspace state:', err);
-      });
-    }, 350);
+    try {
+      const payload = {
+        theme: state.theme === 'light' ? 'light' : 'dark',
+        favorites: Array.isArray(state.favorites) ? state.favorites.slice(0, 50) : [],
+        installed: Array.isArray(state.installed) ? state.installed.slice(0, 50) : [],
+        recent: Array.isArray(state.recent) ? state.recent.slice(0, 8) : [],
+        launches: Number.isFinite(state.launches) ? Math.max(0, Math.trunc(state.launches)) : 0,
+        highScore: Number.isFinite(state.highScore) ? Math.max(0, Math.trunc(state.highScore)) : 0,
+        orbitBest: Number.isFinite(state.orbitBest) ? Math.max(0, Math.trunc(state.orbitBest)) : 0,
+        rxBest: Number.isFinite(state.rxBest) ? Math.max(0, Math.trunc(state.rxBest)) : 0,
+        memBest: state.memBest && typeof state.memBest === 'object' ? state.memBest : {},
+        typerBest: state.typerBest && typeof state.typerBest === 'object' ? state.typerBest : {},
+        sfxMuted: Boolean(state.sfxMuted),
+        noteText: typeof state.noteText === 'string' ? state.noteText.slice(0, 20000) : '',
+        codeSnippet: typeof state.codeSnippet === 'string' ? state.codeSnippet.slice(0, 20000) : '',
+        chroma: state.chroma || undefined,
+        bookmarks: Array.isArray(state.bookmarks) ? state.bookmarks.slice(0, 30) : [],
+        vault: Array.isArray(state.vault) ? state.vault.slice(0, 30) : [],
+        driveFiles: Array.isArray(state.driveFiles) ? state.driveFiles.slice(0, 20) : [],
+        customItems: Array.isArray(state.customItems) ? state.customItems.slice(0, 50) : [],
+        communitySignups: Array.isArray(state.communitySignups) ? state.communitySignups.slice(0, 20) : []
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch { /* storage unavailable or full */ }
+  };
+
+  const loadState = () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const docData = JSON.parse(raw);
+      if (!docData || typeof docData !== 'object') return;
+      state.theme = docData.theme === 'light' ? 'light' : 'dark';
+      state.favorites = Array.isArray(docData.favorites) ? docData.favorites : [];
+      state.installed = Array.isArray(docData.installed) ? docData.installed : [];
+      state.recent = Array.isArray(docData.recent) ? docData.recent : [];
+      state.launches = Number.isFinite(docData.launches) ? docData.launches : 0;
+      state.highScore = Number.isFinite(docData.highScore) ? docData.highScore : 0;
+      state.orbitBest = Number.isFinite(docData.orbitBest) ? docData.orbitBest : 0;
+      state.rxBest = Number.isFinite(docData.rxBest) ? docData.rxBest : 0;
+      if (docData.memBest && typeof docData.memBest === 'object') state.memBest = docData.memBest;
+      if (docData.typerBest && typeof docData.typerBest === 'object') state.typerBest = docData.typerBest;
+      state.sfxMuted = Boolean(docData.sfxMuted);
+      if (typeof docData.noteText === 'string') state.noteText = docData.noteText;
+      if (typeof docData.codeSnippet === 'string') state.codeSnippet = docData.codeSnippet;
+      if (docData.chroma && typeof docData.chroma === 'object') state.chroma = docData.chroma;
+      if (Array.isArray(docData.bookmarks)) state.bookmarks = docData.bookmarks;
+      if (Array.isArray(docData.vault)) state.vault = docData.vault;
+      if (Array.isArray(docData.driveFiles)) state.driveFiles = docData.driveFiles;
+      if (Array.isArray(docData.customItems)) state.customItems = docData.customItems;
+      if (Array.isArray(docData.communitySignups)) state.communitySignups = docData.communitySignups;
+    } catch { /* ignore corrupt cache */ }
   };
 
   /* ---------- DOM References ---------- */
   const el = {
     header: document.getElementById('siteHeader'),
     themeToggle: document.getElementById('themeToggle'),
-    signInBtn: document.getElementById('signInBtn'),
-    signInLabel: document.getElementById('signInLabel'),
     mobileMenuBtn: document.getElementById('mobileMenuBtn'),
     mobileNav: document.getElementById('mobileNav'),
     exploreNowBtn: document.getElementById('exploreNowBtn'),
@@ -470,12 +512,6 @@
     currentYear: document.getElementById('currentYear'),
     appModal: document.getElementById('appModal'),
     appModalBody: document.getElementById('appModalBody'),
-    signInModal: document.getElementById('signInModal'),
-    googleSignInBtn: document.getElementById('googleSignInBtn'),
-    openExternalAuthLink: document.getElementById('openExternalAuthLink'),
-    authErrorMsg: document.getElementById('authErrorMsg'),
-    authSubtitle: document.getElementById('authSubtitle'),
-    signOutBtn: document.getElementById('signOutBtn'),
     communityModal: document.getElementById('communityModal'),
     communityForm: document.getElementById('communityForm'),
     toastContainer: document.getElementById('toastContainer'),
@@ -526,48 +562,8 @@
   };
 
   const updateUserUI = () => {
-    if (state.user) {
-      el.signInLabel.textContent = (state.user.name || 'Account').split(' ')[0];
-      el.authSubtitle.textContent = `Signed in as ${state.user.email || state.user.name}`;
-      if (el.googleSignInBtn) el.googleSignInBtn.hidden = true;
-      if (el.openExternalAuthLink) el.openExternalAuthLink.style.display = 'none';
-      if (el.authErrorMsg) el.authErrorMsg.style.display = 'none';
-      el.signOutBtn.hidden = false;
-      el.dashboardGreeting.textContent = `Welcome back, ${state.user.name}! Track your favorites and launches.`;
-    } else {
-      el.signInLabel.textContent = 'Sign In';
-      el.authSubtitle.textContent = 'Sign in with Google to save your favorites, custom apps, and dashboard.';
-      if (el.googleSignInBtn) el.googleSignInBtn.hidden = false;
-      el.signOutBtn.hidden = true;
-      el.dashboardGreeting.textContent = 'Sign in with Google to save your favorites, installed apps, and launch history.';
-    }
-  };
-
-  const showAuthFallback = (err) => {
-    if (el.authErrorMsg) {
-      el.authErrorMsg.textContent =
-        err && err.code === 'auth/embedded-preview'
-          ? 'Sign in requires a standalone browser tab.'
-          : (err && err.message) || 'Google Sign-In could not complete.';
-      el.authErrorMsg.style.display = 'block';
-    }
-    if (err && err.standaloneUrl && el.openExternalAuthLink) {
-      el.openExternalAuthLink.href = err.standaloneUrl;
-      el.openExternalAuthLink.style.display = 'inline-block';
-    }
-    openModal(el.signInModal);
-  };
-
-  const ensureSignedIn = async () => {
-    if (window.RksFirebase && window.RksFirebase.getCurrentUser()) {
-      return window.RksFirebase.getCurrentUser();
-    }
-    if (!window.RksFirebase) return null;
-    try {
-      return await window.RksFirebase.signInWithGoogle();
-    } catch (err) {
-      showAuthFallback(err);
-      return null;
+    if (el.dashboardGreeting) {
+      el.dashboardGreeting.textContent = 'Track your favorites, installed apps, recent launches, and backups — saved locally in your browser.';
     }
   };
 
@@ -601,7 +597,7 @@
 
   /* ---------- Catalog Merge, Trending & Filtering ---------- */
   const getCatalog = () => {
-    const custom = Array.isArray(state.customItems) ? state.customItems : [];
+    const custom = Array.isArray(state.customItems) ? state.customItems.map(hydrateCustomApp) : [];
     return [...custom, ...CATALOG];
   };
 
@@ -868,7 +864,7 @@
         } catch { /* noop */ }
       }
     }
-    const anyOpen = [el.appModal, el.signInModal, el.communityModal, el.submitAppModal, el.cmdPaletteModal].some((m) => m && !m.hidden);
+    const anyOpen = [el.appModal, el.communityModal, el.submitAppModal, el.cmdPaletteModal].some((m) => m && !m.hidden);
     if (!anyOpen) document.body.style.overflow = '';
   };
 
@@ -985,27 +981,20 @@
 
     const delBtn = document.getElementById('modalDeleteCustomBtn');
     if (delBtn) {
-      delBtn.addEventListener('click', async () => {
-        const user = await ensureSignedIn();
-        if (!user) return;
-        try {
-          await window.RksFirebase.removeCustomApp(item.id);
-          state.customItems = (state.customItems || []).filter((c) => c.id !== item.id);
-          state.favorites = state.favorites.filter((fid) => fid !== item.id);
-          saveState();
-          closeModal(el.appModal);
-          renderCards();
-          renderTrending();
-          showToast(`Deleted "${item.title}" from catalog`, 'info');
-        } catch (err) {
-          showToast('Could not delete item right now.', 'info');
-        }
+      delBtn.addEventListener('click', () => {
+        state.customItems = (state.customItems || []).filter((c) => c.id !== item.id);
+        state.favorites = state.favorites.filter((fid) => fid !== item.id);
+        saveState();
+        closeModal(el.appModal);
+        renderCards();
+        renderTrending();
+        showToast(`Deleted "${item.title}" from catalog`, 'info');
       });
     }
 
     const favBtn = document.getElementById('modalFavBtn');
-    favBtn.addEventListener('click', async () => {
-      await toggleFavorite(item.id);
+    favBtn.addEventListener('click', () => {
+      toggleFavorite(item.id);
       const nowFav = state.favorites.includes(item.id);
       favBtn.classList.toggle('saved', nowFav);
       favBtn.querySelector('span').textContent = nowFav ? 'Saved' : 'Save';
@@ -1023,11 +1012,9 @@
     }
   };
 
-  const toggleFavorite = async (id) => {
+  const toggleFavorite = (id) => {
     const item = getCatalog().find((c) => c.id === id);
     if (!item) return;
-    const user = await ensureSignedIn();
-    if (!user) return;
     if (state.favorites.includes(id)) {
       state.favorites = state.favorites.filter((fid) => fid !== id);
       showToast(`Removed ${item.title} from favorites`, 'info');
@@ -1240,7 +1227,7 @@
       el.submitAppBtn.addEventListener('click', () => openModal(el.submitAppModal));
     }
     if (el.submitAppForm) {
-      el.submitAppForm.addEventListener('submit', async (e) => {
+      el.submitAppForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const title = document.getElementById('subTitle').value.trim();
         const subtitle = document.getElementById('subSubtitle').value.trim();
@@ -1250,54 +1237,27 @@
         const description = document.getElementById('subDesc').value.trim();
         if (!title || !subtitle || !description) return;
 
-        const user = await ensureSignedIn();
-        if (!user) return;
-
-        try {
-          await window.RksFirebase.createCustomApp({
-            title,
-            subtitle,
-            category,
-            badge,
-            sandbox,
-            description
-          });
-          el.submitAppForm.reset();
-          closeModal(el.submitAppModal);
-          showToast(`Published "${title}" to your catalog!`, 'success');
-        } catch (err) {
-          showToast('Could not publish item right now.', 'info');
-        }
+        const id = `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+        state.customItems = state.customItems || [];
+        state.customItems.unshift({
+          id,
+          title,
+          subtitle,
+          category,
+          badge,
+          sandbox,
+          description,
+          createdAt: new Date().toISOString()
+        });
+        saveState();
+        renderCards();
+        renderTrending();
+        if (!el.dashboardSection.hidden) renderDashboard();
+        el.submitAppForm.reset();
+        closeModal(el.submitAppModal);
+        showToast(`Published "${title}" locally to your catalog!`, 'success');
       });
     }
-
-    // Sign In Modal (Google Sign-In)
-    el.signInBtn.addEventListener('click', () => openModal(el.signInModal));
-    if (el.googleSignInBtn) {
-      el.googleSignInBtn.addEventListener('click', async () => {
-        if (el.authErrorMsg) el.authErrorMsg.style.display = 'none';
-        try {
-          const user = await window.RksFirebase.signInWithGoogle();
-          if (user) {
-            closeModal(el.signInModal);
-            showToast(`Welcome, ${user.displayName || user.email}!`, 'success');
-          }
-        } catch (err) {
-          showAuthFallback(err);
-        }
-      });
-    }
-    el.signOutBtn.addEventListener('click', async () => {
-      if (window.RksFirebase) await window.RksFirebase.signOutUser();
-      Object.assign(state, createDefaultState());
-      document.documentElement.setAttribute('data-theme', state.theme);
-      updateUserUI();
-      renderCards();
-      renderTrending();
-      if (!el.dashboardSection.hidden) renderDashboard();
-      closeModal(el.signInModal);
-      showToast('Signed out of RKS UseVerse', 'info');
-    });
 
     // Community Modal
     el.joinNowBtn.addEventListener('click', () => openModal(el.communityModal));
@@ -1305,20 +1265,16 @@
       e.preventDefault();
       openModal(el.communityModal);
     });
-    el.communityForm.addEventListener('submit', async (e) => {
+    el.communityForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const email = document.getElementById('communityEmail').value.trim();
       const interest = document.getElementById('communityInterest').value;
-      const user = await ensureSignedIn();
-      if (!user) return;
-      try {
-        await window.RksFirebase.createCommunitySignup(email, interest);
-        closeModal(el.communityModal);
-        el.communityForm.reset();
-        showToast(`Welcome to RKS UseVerse! Saved ${email} (${interest}).`, 'success');
-      } catch (err) {
-        showToast('Could not save your community signup right now.', 'info');
-      }
+      state.communitySignups = state.communitySignups || [];
+      state.communitySignups.unshift({ email, interest, createdAt: new Date().toISOString() });
+      saveState();
+      closeModal(el.communityModal);
+      el.communityForm.reset();
+      showToast(`Thanks! Saved ${email} (${interest}) locally in your browser.`, 'success');
     });
 
     // Modal Close buttons & backdrop click
@@ -1329,7 +1285,7 @@
       });
     });
 
-    [el.appModal, el.signInModal, el.communityModal, el.submitAppModal, el.cmdPaletteModal].filter(Boolean).forEach((modal) => {
+    [el.appModal, el.communityModal, el.submitAppModal, el.cmdPaletteModal].filter(Boolean).forEach((modal) => {
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal(modal);
       });
@@ -1349,7 +1305,7 @@
         return;
       }
       if (e.key === 'Escape') {
-        [el.appModal, el.signInModal, el.communityModal, el.submitAppModal, el.cmdPaletteModal].filter(Boolean).forEach((m) => {
+        [el.appModal, el.communityModal, el.submitAppModal, el.cmdPaletteModal].filter(Boolean).forEach((m) => {
           if (!m.hidden) closeModal(m);
         });
       }
@@ -1360,66 +1316,7 @@
     });
   };
 
-  /* ---------- Init ---------- */
-  const initFirebaseSync = () => {
-    if (!window.RksFirebase) {
-      setTimeout(initFirebaseSync, 120);
-      return;
-    }
-    window.RksFirebase.subscribeAuth({
-      onUserChange: (user) => {
-        if (user) {
-          state.user = {
-            uid: user.uid,
-            name: user.displayName || user.email || 'Creator',
-            email: user.email || ''
-          };
-        } else {
-          state.user = null;
-          state.customItems = [];
-          state.favorites = [];
-          state.installed = [];
-          state.recent = [];
-          state.launches = 0;
-        }
-        updateUserUI();
-        renderCards();
-        renderTrending();
-        if (!el.dashboardSection.hidden) renderDashboard();
-      },
-      onUserState: (docData) => {
-        if (!docData) return;
-        const nextTheme = docData.theme === 'light' ? 'light' : 'dark';
-        state.theme = nextTheme;
-        document.documentElement.setAttribute('data-theme', nextTheme);
-        state.favorites = Array.isArray(docData.favorites) ? docData.favorites : [];
-        state.installed = Array.isArray(docData.installed) ? docData.installed : [];
-        state.recent = Array.isArray(docData.recent) ? docData.recent : [];
-        state.launches = Number.isFinite(docData.launches) ? docData.launches : 0;
-        state.highScore = Number.isFinite(docData.highScore) ? docData.highScore : 0;
-        state.orbitBest = Number.isFinite(docData.orbitBest) ? docData.orbitBest : 0;
-        state.rxBest = Number.isFinite(docData.rxBest) ? docData.rxBest : 0;
-        if (docData.memBest && typeof docData.memBest === 'object') state.memBest = sanitizeScoreMap(docData.memBest, 1000);
-        if (docData.typerBest && typeof docData.typerBest === 'object') state.typerBest = sanitizeScoreMap(docData.typerBest, 500);
-        state.sfxMuted = Boolean(docData.sfxMuted);
-        if (typeof docData.noteText === 'string') state.noteText = docData.noteText;
-        if (typeof docData.codeSnippet === 'string') state.codeSnippet = docData.codeSnippet;
-        if (docData.chroma) state.chroma = docData.chroma;
-        if (Array.isArray(docData.bookmarks)) state.bookmarks = docData.bookmarks;
-        if (Array.isArray(docData.vault)) state.vault = docData.vault;
-        if (Array.isArray(docData.driveFiles)) state.driveFiles = docData.driveFiles;
-        renderCards();
-        renderTrending();
-        if (!el.dashboardSection.hidden) renderDashboard();
-      },
-      onCustomApps: (apps) => {
-        state.customItems = apps.map(hydrateCustomApp);
-        renderCards();
-        renderTrending();
-        if (!el.dashboardSection.hidden) renderDashboard();
-      }
-    });
-  };
+  /* ---------- Backup & Helpers ---------- */
 
   const clampInt = (val, min, max, fallback = 0) => {
     const n = Math.trunc(Number(val));
@@ -1442,7 +1339,7 @@
   const exportBackup = () => {
     const payload = {
       app: 'RKS UseVerse',
-      version: '4.4',
+      version: '4.6',
       exportedAt: new Date().toISOString(),
       data: {
         theme: state.theme === 'light' ? 'light' : 'dark',
@@ -1461,7 +1358,8 @@
         chroma: state.chroma || { c1: '#9333ea', c2: '#22d3ee', angle: 135 },
         bookmarks: Array.isArray(state.bookmarks) ? state.bookmarks.slice(0, 30) : [],
         vault: Array.isArray(state.vault) ? state.vault.slice(0, 30) : [],
-        driveFiles: Array.isArray(state.driveFiles) ? state.driveFiles.slice(0, 20) : []
+        driveFiles: Array.isArray(state.driveFiles) ? state.driveFiles.slice(0, 20) : [],
+        customItems: Array.isArray(state.customItems) ? state.customItems.slice(0, 50) : []
       }
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1513,16 +1411,13 @@
       if (Array.isArray(src.bookmarks)) state.bookmarks = src.bookmarks.slice(0, 30);
       if (Array.isArray(src.vault)) state.vault = src.vault.slice(0, 30);
       if (Array.isArray(src.driveFiles)) state.driveFiles = src.driveFiles.slice(0, 20);
+      if (Array.isArray(src.customItems)) state.customItems = src.customItems.slice(0, 50);
 
+      saveState();
       renderCards();
       renderTrending();
       if (!el.dashboardSection.hidden) renderDashboard();
-      if (window.RksFirebase && window.RksFirebase.getCurrentUser()) {
-        saveState();
-        showToast('Backup restored and synced to your account!', 'success');
-      } else {
-        showToast('Backup loaded locally — sign in to sync to cloud.', 'success');
-      }
+      showToast('Backup restored and saved in your browser!', 'success');
     } catch {
       showToast('Could not read backup JSON file.', 'info');
     }
@@ -1672,6 +1567,7 @@
   };
 
   const init = () => {
+    loadState();
     if (el.currentYear) el.currentYear.textContent = String(new Date().getFullYear());
     document.documentElement.setAttribute('data-theme', state.theme);
     updateUserUI();
@@ -1681,7 +1577,6 @@
     bindBackupControls();
     bindCommandPalette();
     initStarfield();
-    initFirebaseSync();
     applyDeepLink();
 
     // Register PWA Service Worker when served over HTTP(S)

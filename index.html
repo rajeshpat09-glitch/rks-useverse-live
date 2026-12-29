@@ -126,11 +126,6 @@
           </span>
         </button>
 
-        <button class="signin-btn" id="signInBtn" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2.2c-4.3 0-7.8 2.2-7.8 5v1.3h15.6v-1.3c0-2.8-3.5-5-7.8-5z"/></svg>
-          <span id="signInLabel">Sign In</span>
-        </button>
-
         <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -451,6 +446,13 @@
             </h2>
             <ol class="changelog-list">
               <li>
+                <span class="cl-ver">v4.6</span>
+                <div>
+                  <strong>No Sign-In Required &amp; Instant Local Save</strong>
+                  <p>Removed the Sign In option so every feature — favorites, custom apps, notes, task checklists, bookmarks, and high scores — saves automatically in your browser with Export/Import JSON backups.</p>
+                </div>
+              </li>
+              <li>
                 <span class="cl-ver">v4.5</span>
                 <div>
                   <strong>RKS: Family Budget Book Showcase</strong>
@@ -553,7 +555,7 @@
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>Is RKS UseVerse free and safe to use?</summary>
-              <p>Yes. All 12 built-in apps, games, and developer tools run 100% locally in your browser with zero ads, trackers, or required sign-ups.</p>
+              <p>Yes. All 15 apps, games, and developer tools run locally in your browser with zero ads, trackers, or required sign-ups.</p>
             </details>
             <details class="faq-item">
               <summary>Can I install RKS UseVerse offline?</summary>
@@ -561,7 +563,7 @@
             </details>
             <details class="faq-item">
               <summary>Where is my saved data stored?</summary>
-              <p>Sign in with Google to save and sync your favorites, custom submitted apps, notes, bookmarks, gradients, high scores, and theme preference across devices.</p>
+              <p>No sign-in is required! Your favorites, custom submitted apps, notes, task checklists, bookmarks, gradients, high scores, and theme preference save automatically in your browser (<code>localStorage</code>). Use <strong>Export JSON / Import JSON</strong> in the Dashboard anytime to back up or move your workspace.</p>
             </details>
             <details class="faq-item">
               <summary>How do I add my own app or link to the catalog?</summary>
@@ -595,29 +597,6 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
       <div id="appModalBody"></div>
-    </div>
-  </div>
-
-  <!-- Sign In Modal (Google Sign-In) -->
-  <div class="modal-backdrop" id="signInModal" role="dialog" aria-modal="true" aria-labelledby="signInModalTitle" hidden>
-    <div class="modal-card">
-      <button type="button" class="modal-close" data-close-modal="signInModal" aria-label="Close modal">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <div class="auth-header">
-        <h2 id="signInModalTitle">Welcome to RKS UseVerse</h2>
-        <p id="authSubtitle">Sign in with Google to save your favorites, custom apps, and dashboard.</p>
-      </div>
-      <div class="modal-form">
-        <button type="button" class="modal-primary-btn" id="googleSignInBtn" style="display:inline-flex;align-items:center;justify-content:center;gap:10px">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>
-          <span>Sign in with Google</span>
-        </button>
-        <a id="openExternalAuthLink" href="#" target="_blank" rel="noopener noreferrer" class="modal-secondary-btn" style="text-align:center;display:none">Open in Browser to Sign In</a>
-        <button type="button" class="modal-secondary-btn" id="signOutBtn" hidden>Sign Out</button>
-        <p id="authErrorMsg" role="alert" style="font-size:0.82rem;color:#fb7185;text-align:center;display:none"></p>
-      </div>
-      <p class="modal-note">Your workspace stays private to your Google account.</p>
     </div>
   </div>
 
@@ -712,7 +691,7 @@
         </label>
         <button type="submit" class="modal-primary-btn">Publish to My Catalog</button>
       </form>
-      <p class="modal-note">Custom items are saved to your Google account and can be deleted anytime.</p>
+      <p class="modal-note">Custom items are saved locally in your browser and can be deleted anytime.</p>
     </div>
   </div>
 
@@ -736,7 +715,6 @@
   <!-- Toast Notification Stack -->
   <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="firebase-client.js"></script>
   <script src="qr.js"></script>
   <script src="sandboxes.js"></script>
   <script src="app.js"></script>
