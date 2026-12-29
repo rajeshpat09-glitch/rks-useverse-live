@@ -3287,6 +3287,16 @@ html[data-theme="light"] .fb-tag-ok {
   background: rgba(245, 158, 11, 0.08);
 }
 
+.fb-version-note.verified {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .fb-version-note.verified {
+  color: #065f46;
+}
+
 .fb-version-note code {
   font-size: 0.72rem;
 }

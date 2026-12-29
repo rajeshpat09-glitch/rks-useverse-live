@@ -1,5 +1,5 @@
 /* RKS UseVerse Service Worker — Offline-First App Shell */
-const CACHE_NAME = 'rks-useverse-v22';
+const CACHE_NAME = 'rks-useverse-v23';
 const ASSETS = [
   './',
   './index.html',
